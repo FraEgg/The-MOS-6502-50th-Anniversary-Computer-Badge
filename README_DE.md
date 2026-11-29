@@ -2,11 +2,13 @@
 
 ## Ein Retro-Computer im Badge-Format für 8-Bit 6502 Fans
 
-Von Frank Eggen (Final-Version 2.6)
+Von Frank Eggen (Version 2.7 – Firmware mit Microsoft BASIC V2 und Adventureland+)
 
 👉 [English Version](README.md)
 
 [<img src="images/Youtube.jpg" title="Schaue Video auf YouTube" alt="Schaue Video auf YouTube" style="zoom:50%;">](https://www.youtube.com/shorts/PbgMO4NnUvw)
+
+👉 **Emulator im Browser:** [autodiscover.emden.net/50th.html](https://autodiscover.emden.net/50th.html) – hier kannst Du das Badge in einer Emulation selbst ausprobieren, auch mit eigenen ROMs.
 
 ---
 
@@ -25,11 +27,13 @@ Basierend auf einer Idee von **Lee Hart, Daryl Rictor und Josh Bensadon** (neu a
 6. [Inbetriebnahme & Erster Test](#lass-es-uns-arbeiten-sehen)
 7. [Technische Details (Architektur & I/O)](#technische-details-schaltplan--architektur)
 8. [Software & Monitor-Handbuch](#softwarebeschreibung)
-9. [EhBASIC](#ehbasic-kaltstart--warmstart)
-10. [System-Interna (für Entwickler)](#system-interna-für-entwickler)
-11. [Downloads & Links](#downloads-firmware-manuals)
-12. [FAQ / Fehlerbehebung](#fehlerbehebung)
-13. [Rechtliches & Danksagung](#haftungsausschluss)
+9. [Microsoft BASIC V2](#microsoft-basic-v2-kaltstart--warmstart)
+10. [Adventureland+ (Textadventure im ROM)](#adventureland-textadventure-im-rom)
+11. [System-Interna (für Entwickler)](#system-interna-für-entwickler)
+12. [Downloads & Links](#downloadsfirmwaremanuals)
+13. [FAQ / Fehlerbehebung](#fehlerbehebung)
+14. [Lizenzen](#lizenzen)
+15. [Rechtliches & Danksagung](#haftungsausschluss)
 
 ---
 
@@ -61,7 +65,7 @@ Der **MOS 6502 50th Anniversary Computer Badge** ist eine **minimalistische Neua
 
 * **W65C02S Mikroprozessor @ 2 MHz**
 * **32K RAM** mit Batterie-Backup
-* **32K EPROM** mit Floating-Point BASIC + 6502-Monitor
+* **32K EPROM** mit Microsoft BASIC V2 (Floating Point), 6502-Monitor und auf Wunsch dem Textadventure **Adventureland+**
 * **7-stellige 7-Segment-LED-Anzeige + 7 LEDs** für Effekte
 * **RS232-kompatible Schnittstelle** für den Datenaustausch
 * **USB-C (CH340) serielle TTL-Schnittstelle** – direkt am PC nutzbar
@@ -76,12 +80,12 @@ Der **MOS 6502 50th Anniversary Computer Badge** ist eine **minimalistische Neua
 
 **Badge-Version**
 
-<img title="MOS 6502 50th Anniversary Computer Badge Render" src="./images/PCB_Render_V2.6_Badge.png" alt="PCB MOS 6502 50th Anniversary Computer Badge Render Photo" style="zoom:50%;" data-align="center">
+<img title="MOS 6502 50th Anniversary Computer Badge Render" src="./images/PCB_Render_V2.7_Badge.png" alt="PCB MOS 6502 50th Anniversary Computer Badge Render Photo" style="zoom:50%;" data-align="center">
 
-<img title="MOS 6502 50th Anniversary Computer Badge Layout" src="./images/PCB_Layout_V2.6_Badge.png" alt="PCB MOS 6502 50th Anniversary Computer Badge Layout" style="zoom:33%;" data-align="center">
+<img title="MOS 6502 50th Anniversary Computer Badge Layout" src="./images/PCB_Layout_V2.7_Badge.png" alt="PCB MOS 6502 50th Anniversary Computer Badge Layout" style="zoom:33%;" data-align="center">
 
 * 7,62 × 10,16 cm (3 × 4 Zoll) – klassisches Badge-Format
-* Download des Platinenlayouts PCB V2.6 (Gerber-Datei) > [hier](gerber/) <
+* Download des Platinenlayouts PCB V2.7 (Gerber-Datei, 4 Lagen) > [hier](gerber/) <
 
 ---
 
@@ -99,7 +103,7 @@ Der **MOS 6502 50th Anniversary Computer Badge** ist eine **minimalistische Neua
 
 * W65C02S @ 2 MHz
 * 32K RAM mit Batterie-Backup
-* 32K EPROM (BASIC + Monitor)
+* 32K EPROM (Microsoft BASIC V2 + Monitor, optional mit Adventureland+)
 * 2× 8-Bit-Ausgangslatches
 * 7-stellige 7-Segment-LED-Anzeige + 7 LEDs
 * 9600, 8n1, serielle Soft-RS232 Schnittstelle
@@ -113,47 +117,55 @@ Der **MOS 6502 50th Anniversary Computer Badge** ist eine **minimalistische Neua
 
 ### Stückliste / Bill of Materials (BOM)
 
-Die Liste verwendet empfohlene Bauteile, die ich getestet habe. Natürlich können auch Komponenten anderer Hersteller verwendet werden. Alternative Komponenten habe ich in der aktuellen Stück-/BOM-Liste eingefügt, die man z.B. günstig bei chinesischen Versendern wie AliExpress erhalten kann > [hier XLS](bom/BOM_65C02_Computer.kicad_pcb_v2.6.xls) <.
+Die Liste verwendet empfohlene Bauteile, die ich getestet habe. Natürlich können auch Komponenten anderer Hersteller verwendet werden. Alternative Komponenten habe ich in der aktuellen Stück-/BOM-Liste eingefügt, die man z.B. günstig bei chinesischen Versendern wie AliExpress erhalten kann > [hier XLS](bom/BOM_65C02_Computer.kicad_pcb_v2.7.xls) <.
 
-_Erstellt am 2025-12-27_
+_Erstellt am 2026-05-07 (Platine V2.7)_  
+Die Spalte „Bezugsquelle“ führt zur Suche nach der Herstellernummer bei Mouser und DigiKey; Hersteller und Nummern stehen in der BOM-Datei.
 
-| Pos. | Ref      | Wert                          | Menge | Beschreibung                           | Gehäuse                     | Datenblatt                                                                                                                                                    |
-|:----:|:-------- |:----------------------------- |:-----:|:-------------------------------------- |:--------------------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | U1       | 27C256 or W27E257-12 (Socket) | 1     | EPROM 256 KiBit (Socket)               | DIP-28_W15.24mm             | [Link](https://www.mouser.com/ProductDetail/Microchip-Technology/AT28C256-25DM-883-815?qs=sGAEpiMZZMv%252BqVJHFCdzIcTLvA16d8bXgqxfSNsRp6tpab4fPFb%2Ffw%3D%3D) |
-| 2    | U2       | W65C02S (Socket)              | 1     | W65C02S 8–bit Microprocessor           | DIP-40_W15.24mm_Socket      | [Link](https://www.mouser.com/ProductDetail/Western-Design-Center-WDC/W65C02S6TPG-14?qs=opBjA1TV903lvWo9AEKH5w%3D%3D)                                         |
-| 3    | U3       | 74HC139                       | 1     | Dual 2-to-4 line decoder/demultiplexer | SOP-16_4.4x10.4mm_P1.27mm   | [Link](https://www.mouser.com/ProductDetail/Texas-Instruments/SN74HC139PWR?qs=%252BWCn1GN4mVzsIRktqzW%252B6w%3D%3D)                                           |
-| 4    | U4       | CY62256N                      | 1     | 256-Kbit (32 K × 8) Static RAM         | SOP-28_8.4x18.16mm_P1.27mm  | [Link](https://www.mouser.com/ProductDetail/Alliance-Memory/CY62256NLL-55SNXIT?qs=byeeYqUIh0MBMJQPS9fE%2Fw%3D%3D)                                             |
-| 5    | U5       | MAX690xPA                     | 1     | IC SUPERVISOR 1 CHANNEL 8DIP           | DIP-8_W7.62mm               | [Link](https://www.mouser.com/ProductDetail/Analog-Devices-Maxim-Integrated/MAX690EPA%2b?qs=1THa7WoU59F77SMcFxXEbA%3D%3D)                                     |
-| 6    | U6,U7    | 74HC273                       | 2     | IC FF D-TYPE SINGLE 8BIT 20SOIC        | SOIC-20W_7.5x12.8mm_P1.27mm | [Link](https://www.mouser.com/ProductDetail/Nexperia/74HC273D653?qs=sGAEpiMZZMutXGli8Ay4kE3wRMDwmh%2F%252B3McaL2f5IDQ%3D)                                     |
-| 7    | R1,R6    | 10K                           | 2     | Metal Film Resistors 10K 1/4W 1%       | Axial                       | [Link](https://www.mouser.com/ProductDetail/SEI-Stackpole/RNMF14FAD10K0?qs=rQFj71Wb1eWBrWvO2mNWLg%3D%3D)                                                      |
-| 8    | R2-R4    | 3K3                           | 3     | Metal Film Resistors 3K3 1/4W 1%       | Axial                       | [Link](https://www.mouser.com/ProductDetail/SEI-Stackpole/RNMF14FTC3K30?qs=FESYatJ8odL%252B4KIkrQ9kpA%3D%3D)                                                  |
-| 9    | R5       | 10R                           | 1     | Metal Film Resistors 10R 1/4W 1%       | Axial                       | [Link](https://www.mouser.com/ProductDetail/SEI-Stackpole/RNMF14FTC56R0?qs=FESYatJ8odI5g4wJmGs6ow%3D%3D)                                                      |
-| 10   | R7       | 2K                            | 1     | Metal Film Resistors 2K 1/4W 1%        | Axial                       | [Link](https://www.mouser.com/ProductDetail/SEI-Stackpole/RNMF14FTC2K00?qs=FESYatJ8odKlooj85fXxuA%3D%3D)                                                      |
-| 11   | C1,C4-C8 | 0.1uF                         | 6     | CAP CER 0.1UF 50V Z5U RADIAL           | C_Disc_D4.7mm_W2.5mm        | [Link](https://www.mouser.com/ProductDetail/KEMET/C322C104M5U5TA?qs=CDCeLP2tGBsLrnt3J6Fqow%3D%3D)                                                             |
-| 12   | C2,C3    | 470uF                         | 2     | Electrolytic Caps LOW IMPEDANCE        | CP_Radial_D8.0mm_P3.50mm    | [Link](https://www.mouser.com/ProductDetail/Rubycon/16ZLH470MEFC8X11.5?qs=T3oQrply3y9vdBt%2FBJoVxg%3D%3D)                                                     |
-| 13   | D1-D3    | 1N5817                        | 3     | 20V 1A Schottky Barrier Rectifier      | D_DO-41_SOD81               | [Link](https://www.mouser.com/ProductDetail/Taiwan-Semiconductor/1N5817?qs=G5AQjGfRJcITga2hz4Rc2w%3D%3D)                                                      |
-| 14   | X1       | 2MHz                          | 1     | XTAL OSC XO 2.0000MHZ HCMOS TTL        | Oscillator_DIP-14           | [Link](https://www.mouser.com/ProductDetail/CTS-Electronic-Components/MXO45-3C-2M0000?qs=hbgUSdfWRJVCM8WDm293Vw%3D%3D)                                        |
-| 15   | LED1,7   | WHITE                         | 2     | White LED Indication 2.3V              | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/Lumex/SSL-LX5093UWW?qs=p6VZ%252BklCkRQEgTbVQl4ZVw%3D%3D)                                                          |
-| 16   | LED2     | RED                           | 1     | Red LED Indication 2.3V                | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/LITEON/LTL2F3VEKNT?qs=Sv%252BigzQKaoVYLcEZH8BKGw%3D%3D)                                                           |
-| 17   | LED3     | ORANGE                        | 1     | Orange LED Indication 2.3V             | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/LITEON/LTL-5223?qs=WxFF5lh7QM39C0u211ch5w%3D%3D)                                                                  |
-| 18   | LED4     | YELLOW                        | 1     | Yellow LED Indication 2.3V             | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/Kingbright/WP57YYD?qs=58z0TXQGVSQbwKcOfYiIwA%3D%3D)                                                               |
-| 19   | LED5     | GREEN                         | 1     | Green LED Indication 2.3V              | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/Kingbright/WP56BGD?qs=tMH1uPls0D11B8xP4K7t3g%3D%3D)                                                               |
-| 20   | LED6     | BLUE                          | 1     | Blue LED Indication 2.3V               | LED_D5.0mm                  | [Link](https://www.mouser.com/ProductDetail/Kingbright/WP7083QBD-G?qs=vEWui5pQpatbKK552qzGvw%3D%3D)                                                           |
-| 21   | LED8     | Power                         | 1     | Red LED Indication (Power) 2.3V        | LED_D3.0mm                  | [Link](https://www.mouser.com/ProductDetail/LITEON/LTL2F3VEKNT?qs=Sv%252BigzQKaoVYLcEZH8BKGw%3D%3D)                                                           |
-| 22   | SEG1-7   | SC39-11EWA                    | 7     | 7-segment display, com. cathode        | Sx39-1xxxxx                 | [Link](https://www.mouser.com/ProductDetail/Kingbright/SC39-11EWA?qs=VdjlWU%2FzoOE%2FBaS5v1GsqA%3D%3D)                                                        |
-| 23   | SW1      | Reset                         | 1     | SWITCH TACTILE SPST-NO                 | SW_PUSH_6mm                 | [Link](https://www.mouser.com/ProductDetail/Apem/MJTP1230?qs=ooeArD5nza9YuOFpo4pJ2Q%3D%3D)                                                                    |
-| 24   | SW2      | ON/OFF                        | 1     | SWITCH SLIDE DPDT 300MA 6V             | JS202011CQN                 | [Link](https://www.mouser.com/ProductDetail/CK/JS202011CQN?qs=LgMIjt8LuD%2Fe%252BE3iTcEFYw%3D%3D)                                                             |
-| 25   | J1       | 5V DC-DC                      | 1     | 0.9-5V To 5V Step-Up Module            | THT                         | [Link](https://de.aliexpress.com/item/1005005624977910.html)                                                                                                  |
-| 26   | J2       | CH340N                        | 1     | CH340N SOP8 USB to TTL module          | USB-zu-TTL-Modul            | [Link](https://de.aliexpress.com/item/1005009386863437.html)                                                                                                  |
-| 27   | J3       | Header                        | 1     | Generic connector, 01x05               | PinHeader 1x05              | -                                                                                                                                                             |
-| 28   | JP1      | *WD/MOS                       | 1     | Solder Jumper, 2-pole, open            | -                           | -                                                                                                                                                             |
-| 29   | JP2      | Charging                      | 1     | Solder Jumper, 2-pole, closed          | -                           | -                                                                                                                                                             |
-| 30   | BT1      | 3x AA                         | 1     | Holder 3x AA (Achtung: Nur NiCd!)      | Keystone_3xAA               | [Link](https://www.mouser.com/ProductDetail/Keystone-Electronics/2464?qs=3CbvriavsLDuYK6W9WnmCg%3D%3D)                                                        |
-| 31   | BT2      | CR2032                        | 1     | Holder CR2032 (Backup)                 | Panasonic_CR2032            | [Link](https://www.mouser.com/ProductDetail/Keystone-Electronics/106?qs=Q3RoVmURDolnMuconA2vXg%3D%3D)                                                         |
+| Pos. | Ref | Wert | Menge | Beschreibung | Gehäuse | Bezugsquelle |
+|:----:|:--|:--|:--:|:--|:--|:--|
+| 1 | U1 | 27C256 or W27E257-12 (Socket) | 1 | EPROM 256 KiBit (Socket) | DIP-28_W15.24mm | [Mouser](https://www.mouser.com/c/?q=W27E257-12) · [DigiKey](https://www.digikey.com/en/products/result?keywords=W27E257-12) |
+| 2 | U2 | W65C02S (Socket) | 1 | W65C02S 8–bit Microprocessor | DIP-40_W15.24mm_Socket | [Mouser](https://www.mouser.com/c/?q=W65C02S6TPG-14) · [DigiKey](https://www.digikey.com/en/products/result?keywords=W65C02S6TPG-14) |
+| 3 | U3 | 74HC139 | 1 | Dual 2-to-4 line decoder/demultiplexer | SOP-16_4.4x10.4mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=SN74HC139PWR) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SN74HC139PWR) |
+| 4 | U4 | CY62256N | 1 | 256-Kbit (32 K × 8) Static RAM | SOP-28_8.4x18.16mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=CY62256NLL-55SNXIT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=CY62256NLL-55SNXIT) |
+| 5 | U5 | MAX690xPA | 1 | IC SUPERVISOR 1 CHANNEL 8DIP | DIP-8_W7.62mm | [Mouser](https://www.mouser.com/c/?q=MAX690EPA%2B) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MAX690EPA%2B) |
+| 6 | U6,U7 | 74HC273 | 2 | IC FF D-TYPE SINGLE 8BIT 20SOIC | SOIC-20W_7.5x12.8mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=74HC273D%2C653) · [DigiKey](https://www.digikey.com/en/products/result?keywords=74HC273D%2C653) |
+| 7 | R1,R6 | 10K | 2 | Metal Film Resistors 10K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FAD10K0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FAD10K0) |
+| 8 | R2-R4 | 3K3 | 3 | Metal Film Resistors 3K3 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC3K30) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC3K30) |
+| 9 | R5 | 10R | 1 | Metal Film Resistors 10R 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC10R0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC10R0) |
+| 10 | R7 | 2K | 1 | Metal Film Resistors 2K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC2K00) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC2K00) |
+| 11 | C1,C4-C8 | 0.1uF | 6 | CAP CER 0.1UF 50V Z5U RADIAL | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=C322C104M5U5TA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=C322C104M5U5TA) |
+| 12 | C2,C3 | 470uF | 2 | Electrolytic Caps LOW IMPEDANCE | CP_Radial_D8.0mm_P3.50mm | [Mouser](https://www.mouser.com/c/?q=16ZLH470MEFC8X11.5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=16ZLH470MEFC8X11.5) |
+| 13 | C9-C11 | 100pF | 3 | CAP CER 100PF 50V RADIAL (optional) | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=K101K15X7RF5UH5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=K101K15X7RF5UH5) |
+| 14 | D1-D3 | 1N5817 | 3 | 20V 1A Schottky Barrier Rectifier | D_DO-41_SOD81 | [Mouser](https://www.mouser.com/c/?q=Taiwan%20Semiconductor%201N5817) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Taiwan%20Semiconductor%201N5817) |
+| 15 | X1 | 2MHz | 1 | XTAL OSC XO 2.0000MHZ HCMOS TTL | Oscillator_DIP-14 | [Mouser](https://www.mouser.com/c/?q=MXO45-3C-2M0000) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MXO45-3C-2M0000) |
+| 16 | LED1,7 | WHITE | 2 | White LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=SSL-LX5093UWW) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SSL-LX5093UWW) |
+| 17 | LED2 | RED | 1 | Red LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
+| 18 | LED3 | ORANGE | 1 | Orange LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL-5223) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL-5223) |
+| 19 | LED4 | YELLOW | 1 | Yellow LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP57YYD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP57YYD) |
+| 20 | LED5 | GREEN | 1 | Green LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP56BGD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP56BGD) |
+| 21 | LED6 | BLUE | 1 | Blue LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP7083QBD-G) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP7083QBD-G) |
+| 22 | LED8 | Power | 1 | Red LED Indication (Power) 2.3V | LED_D3.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
+| 23 | SEG1-7 | SC39-11EWA | 7 | 7-segment display, com. cathode | Sx39-1xxxxx | [Mouser](https://www.mouser.com/c/?q=SC39-11EWA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SC39-11EWA) |
+| 24 | SW1 | Reset | 1 | SWITCH TACTILE SPST-NO | SW_PUSH_6mm | [Mouser](https://www.mouser.com/c/?q=MJTP1230) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MJTP1230) |
+| 25 | SW2 | ON/OFF | 1 | SWITCH SLIDE DPDT 300MA 6V | JS202011CQN | [Mouser](https://www.mouser.com/c/?q=JS202011CQN) · [DigiKey](https://www.digikey.com/en/products/result?keywords=JS202011CQN) |
+| 26 | J1 | 5V DC-DC | 1 | 0.9-5V To 5V Step-Up Module | THT | [AliExpress](https://de.aliexpress.com/item/1005005624977910.html) |
+| 27 | J2 | CH340N | 1 | CH340N SOP8 USB to TTL module | USB-zu-TTL-Modul | [AliExpress](https://de.aliexpress.com/item/1005009386863437.html) |
+| 28 | J3 | Header | 1 | Generic connector, 01x05 | PinHeader 1x05 | - |
+| 29 | JP1 | *WD/MOS | 1 | Solder Jumper, 2-pole, open | - | - |
+| 30 | JP2 | Charging | 1 | Solder Jumper, 2-pole, closed | - | - |
+| 31 | BT1 | 3x AA | 1 | Holder 3x AA (Achtung: Nur NiCd!) | Keystone_3xAA | [Mouser](https://www.mouser.com/c/?q=Keystone%202464) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%202464) |
+| 32 | BT2 | CR2032 | 1 | Holder CR2032 (Backup) | Panasonic_CR2032 | [Mouser](https://www.mouser.com/c/?q=Keystone%20106) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%20106) |
 
 #### Hinweise:
 
 Für die ICs U1 und U2 wird empfohlen, einen DIP-Sockel zu verwenden.
+
+**Neu in Platinenversion 2.7:**
+
+* C9, C10 und C11 (je 100 pF) von den Adressleitungen A7, A3 und A0 nach Masse („Hiroshi’s SEG/LED fix“). Sie entstören die Logik‑ICs und verhindern Geisterleuchten (Ghosting) auf SEG3, SEG7 und den LEDs. Die drei Kondensatoren sind optional: Bestücke sie, wenn Teile der Segmentanzeige dauerhaft schwach mitleuchten.
+* Die Platine hat jetzt vier Lagen (zwei zusätzliche Innenlagen). Bei der Bestellung „4 Layer“ wählen.
+* Die Abmessungen sind unverändert. Die Firmware läuft auf allen Platinenversionen.
 
 ---
 
@@ -176,7 +188,7 @@ Ich empfehle die folgende Reihenfolge bei der Montage:
 
 6. **Widerstände:** Jetzt sind die Widerstände R1 - R7 an der Reihe.
 
-7. **Keramikkondensatoren:** C1, C4, C5, C6, C7 und C8 einlöten.
+7. **Keramikkondensatoren:** C1, C4, C5, C6, C7 und C8 einlöten. Optional C9, C10 und C11 (100 pF, ab Platine V2.7) – siehe Hinweise zur Stückliste.
 
 8. **Elkos:** Es folgen die beiden Elektrolytkondensatoren C2 und C3 mit 470uF (10-16V). Auf die Polarität achten!
 
@@ -247,9 +259,9 @@ Die Platine hat vier Montagelöcher für Füße oder ein Gehäuse. Ein Lanyard k
 
 ### Technische Details: Schaltplan & Architektur
 
-Schaltplan des **The MOS 6502 – 50th Anniversary Computer Badge** > [hier PDF](downloads/Schematic_v2.6.pdf) <
+Schaltplan des **The MOS 6502 – 50th Anniversary Computer Badge** > [hier PDF](downloads/Schematic_v2.7.pdf) <
 
-<img title="Schaltplan PCB" src="images/Schematic_PCB_v2.6.png" alt="Schaltplan PCB" style="zoom:25%;" data-align="left"><img title="Schaltplan Display" src="images/Schematic_Display_v2.6.png" alt="Schaltplan Display" style="zoom:25%;" data-align="left">
+<img title="Schaltplan PCB" src="images/Schematic_PCB_v2.7.png" alt="Schaltplan PCB" style="zoom:25%;" data-align="left"><img title="Schaltplan Display" src="images/Schematic_Display_v2.7.png" alt="Schaltplan Display" style="zoom:25%;" data-align="left">
 
 Das Badge ist ein vollständiger, minimalistischer Computer:
 
@@ -344,7 +356,9 @@ Keine Leerzeichen vor dem Befehl!
 | **Text**      | `S[Text]`               | Setzt den Text der LED-Laufschrift.             |
 | **Upload**    | `AdresseU`              | Empfängt Datei vom PC (XMODEM/CRC).             |
 | **Download**  | `Start.EndeX`           | Sendet Datei an PC (XMODEM/CRC).                |
-| **Basic**     | `@` (Kalt) / `#` (Warm) | Startet EhBASIC.                                |
+| **Basic**     | `@` (Kalt) / `#` (Warm) | Startet Microsoft BASIC V2.                     |
+| **Adventure** | `P`                     | Startet Adventureland+ (nur Adventure-ROM).     |
+| **Version**   | `V`                     | Zeigt Monitorversion, BASIC und Build-Datum.    |
 | **Assembler** | `!`                     | Startet den Mini-Assembler.                     |
 | **Hilfe**     | `?`                     | Zeigt das Hilfemenü.                            |
 | **Shutdown**  | `P*`                    | Geschütztes Herunterfahren (LEDs aus, Loop).    |
@@ -375,18 +389,124 @@ Einfacher Assembler für Mnemonics.
 
 ---
 
-### EhBASIC: Kaltstart & Warmstart
+### Microsoft BASIC V2: Kaltstart & Warmstart
 
-**Kaltstart (`@`):**
-Initialisiert den Speicher. Frage nach "Memory size?" kann mit `Return` (für max) oder `32768` beantwortet werden.
-Mit dem Befehl `SYS` kommst Du zurück in den Monitor.
+Das Badge enthält **Microsoft BASIC V2** – den Sprachstand, den man vom Commodore PET, VIC-20 und C64 kennt (9 Stellen Rechengenauigkeit, Tokens wie Commodore BASIC V2). Grundlage ist das Projekt [msbasic](https://github.com/mist64/msbasic) von Michael Steil.
 
-**Warmstart (`#`):**
-Kehrt zu BASIC zurück, ohne das Programm im RAM zu löschen.
+**Kaltstart (`@`):** löscht das Programm im Speicher und startet BASIC neu.
 
-EhBASIC ist ein mächtiger Interpreter von Lee Davison. Er unterstützt Floating Point, Arrays, Strings und vieles mehr.
+**Warmstart (`#`):** zurück zu BASIC, das Programm im RAM bleibt erhalten. Fehlt die Kennung im RAM (erstes Einschalten, leere CR2032), führt `#` automatisch einen Kaltstart aus.
 
-> [EhBASIC Manual Download](downloads/EhBASIC-manual.pdf)
+```
+>@
+
+**** 6502 BADGE BASIC V2 ****
+
+31743 BYTES FREE
+
+READY.
+```
+
+BASIC fragt weder nach der Speichergröße noch nach der Terminalbreite; der BASIC-Speicher reicht fest von `$0400` bis `$7FFF`. Es gibt keinen RAM-Test – batteriegepufferte Programme bleiben erhalten.
+
+**Anpassungen für das Badge:**
+
+* Ein- und Ausgabe über das serielle Terminal (9600 8N1); die Laufschrift läuft weiter, auch während ein Programm läuft.
+* Befehle dürfen klein eingegeben werden. Backspace/DEL löscht das letzte Zeichen.
+* **Ctrl-C** ersetzt die STOP-Taste (`BREAK IN <Zeile>`, weiter mit `CONT`).
+* `GET` wartet nicht auf eine Taste. `PRINT` mit Komma springt in 10er-Spalten.
+* `SYS <Adresse>` ruft ein Maschinenprogramm auf (`RTS` kehrt zurück). **`SYS 60429` springt in den Monitor**, mit `#` geht es zurück zu BASIC.
+* **`LOAD` und `SAVE`** übertragen Programme per XMODEM/CRC im Commodore-PRG-Format. PRG-Dateien vom C64, VIC-20 und PET lassen sich laden (ohne Hardware-POKEs laufen sie auch).
+* Nicht vorhanden: `OPEN`, `CLOSE`, `PRINT#`, `INPUT#`, `CMD`, `VERIFY` (melden `?UNSUPPORTED ERROR`), `TI`, `TI$`, `ST`.
+
+Im Ordner [basic/](basic/) findest Du LED-Lauflichter als Beispiele (Dezimalzahlen, passend zu Microsoft BASIC V2). Die früheren EhBASIC-Fassungen liegen in [basic/ehbasic/](basic/ehbasic/).
+
+> Befehlsreferenz: [Commodore BASIC V2 im C64-Wiki](https://www.c64-wiki.de/wiki/BASIC) – ausführliche Beschreibung im [Handbuch](downloads/Manual_50th_DE_2.7.pdf).
+
+**ROM-Version erkennen:** `V` zeigt Monitorversion, BASIC und Build-Datum (`MS BASIC V2 built 2026-10-10` bzw. `2026-11-29` bei den Adventure-ROMs). Eindeutig ist die MD5-Prüfsumme, siehe [downloads/ROM_MD5.txt](downloads/ROM_MD5.txt).
+
+**EhBASIC:** Die Vorgängerfirmware mit EhBASIC 2.22 von Lee Davison ([BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom), [EhBASIC-Handbuch](downloads/EhBASIC-manual.pdf)) bleibt verfügbar; dort führt `SYS` zurück in den Monitor.
+
+---
+
+## Adventureland+ (Textadventure im ROM)
+
+Die Firmware‑Varianten mit „adventure“ im Namen enthalten zusätzlich zu Monitor und BASIC das Textadventure Adventureland+ – Scott Adams’ Klassiker „Adventureland“, hier als Portierung von „1802 Adventureland+“ (Richard Goedeken, 2019/2020, aufbauend auf der Fassung von Morten Løhre). Deine Aufgabe: 13 Schätze finden und am richtigen Ort ablegen. Gespielt wird im seriellen Terminal (9600 8N1); die 7‑Segment‑Anzeige und die LEDs des Badge zeigen dabei den Spielstand.
+
+
+### Starten und beenden
+
+* P<Return> im Monitor startet das Spiel (nur „P“ allein; P* bleibt das geschützte Herunterfahren).
+* Alternativ: 8000G<Return> im Monitor, SYS 32768 in Microsoft BASIC oder CALL 32768 in EhBASIC.
+* Beenden mit QUIT (deutsch: ENDE) und danach N – du landest wieder im Monitor.
+
+Achtung: Beim Start wird das Spiel aus dem ROM ins RAM ab $0400 entpackt. Ein BASIC‑Programm oder Maschinenprogramm, das dort liegt, wird überschrieben – vorher mit SAVE bzw. dem Monitorbefehl X sichern.
+
+```
+>P
++---------------------------+
+| A D V E N T U R E L A N D |
++---------------------------+
+...
+Tell me what to do? GO EAST
+I'm in a sunny meadow.
+
+### Befehle
+
+Du gibst Befehle aus Verb und Nomen ein, Groß‑ und Kleinschreibung spielen keine Rolle. Backspace löscht das letzte Zeichen. HELP (HILFE) gibt Tipps, SCORE (PUNKTE) zeigt die abgelegten Schätze.
+
+* Englische Fassung: GO EAST oder kurz EAST, TAKE AXE, DROP AXE, LOOK, INVENTORY, CLIMB TREE, LAMP ON, LAMP OFF, SAVE GAME, SCORE, HELP, QUIT. Das Spiel wertet jeweils die ersten drei Buchstaben aus.
+* Deutsche Fassung: GEH OST oder kurz OST bzw. O (N, S, O, W, H = hoch, R = runter), NIMM AXT, LEG AXT, SCHAU, INVENTAR oder I, KLETTER BAUM, LAMPE AN, LAMPE AUS, SPEICHER SPIEL, PUNKTE, HILFE, ENDE. Umlaute schreibst du als AE, OE, UE und SS statt ß (TUER, OEL, SCHLUESSEL). Artikel und Füllwörter sind erlaubt: NIMM DIE ROSTIGE AXT, GEHE NACH WESTEN, MACH DIE LAMPE AUS.
+* Ja/Nein‑Fragen beantwortest du mit Y oder N, in der deutschen Fassung auch mit J.
+* Die Zauberwörter des Spiels (z. B. BUNYON, AWAY) sind in beiden Sprachen gleich.
+
+### Spielstand sichern
+
+SAVE GAME (SPEICHER SPIEL) legt den Spielstand im oberen RAM ab ($7F80, 68 Bytes). Weil das RAM von der CR2032 gepuffert wird, bleibt er auch nach dem Ausschalten erhalten. Nach dem Start und nach jedem Spielende fragt das Spiel, ob der gesicherte Stand geladen werden soll. Ein BASIC‑Programm, das den Speicher bis dorthin füllt, oder ein sehr großer Upload überschreiben den Spielstand.
+
+
+### Anzeige und LEDs im Spiel
+
+* 7‑Segment‑Anzeige: t03L125 bedeutet 3 Schätze abgelegt (t = treasures) und Lampenöl für 125 Züge (L = Lampe).
+* Kurz eingeblendet werden dEAd (tot), dArK (dunkel) und SAVEd (gesichert), am Ende 13 donE; in der deutschen Fassung tot, dunKEL, GESICH und 13 SIEG.
+* LED gelb: die Lampe brennt. LED orange: das Öl wird knapp (weniger als 25 Züge).
+* LED rot: Gefahr – dunkel ohne Licht oder gerade gestorben. LED grün: Spielstand gesichert und seither kein Zug.
+* LED blau: Inventar voll (5 Gegenstände). Die beiden weißen LEDs wechseln sich ab, solange das Spiel auf eine Eingabe wartet.
+
+Deine eigene Laufschrift wird beim Start gesichert und beim Beenden mit QUIT/ENDE wiederhergestellt. Nach einem Reset mitten im Spiel bleibt die Spielanzeige stehen, bis du mit dem Monitorbefehl S einen neuen Text setzt.
+
+
+### Firmware‑Varianten mit Adventure
+
+Es gibt das Spiel englisch oder deutsch, mit ANSI‑Farben oder ohne Steuerzeichen (für Terminals, die keine ANSI‑Sequenzen darstellen), jeweils mit Microsoft BASIC V2 oder EhBASIC. Alle Images sind 32 KB groß und für ein 27C256 bestimmt:
+
+
+| Datei | BASIC | Adventure | Terminal | MD5 |
+|:--|:--|:--|:--|:--|
+| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom) | Microsoft BASIC V2 | englisch | ANSI-Farben | `20e37c71c32d5c7af0861ccb90937bf2` |
+| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom) | Microsoft BASIC V2 | englisch | mono | `7bc2e2c57c38bd95c8892835ace3ec85` |
+| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom) | Microsoft BASIC V2 | deutsch | ANSI-Farben | `6c824af9af044b13403ad163dc4eea04` |
+| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom) | Microsoft BASIC V2 | deutsch | mono | `b0d43259b952d852b061cc63734ec928` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom) | EhBASIC 2.22 | englisch | ANSI-Farben | `10cbd8135d8d4a1a47bdd0768190b991` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom) | EhBASIC 2.22 | englisch | mono | `8d18b0be6b20925bf4b9abe6482144cf` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom) | EhBASIC 2.22 | deutsch | ANSI-Farben | `2c5c259cfc3cc0cb56337e68741845d4` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom) | EhBASIC 2.22 | deutsch | mono | `b72308a8ae385aed6b1de2a10b8b7d97` |
+
+Die Firmware ohne Spiel (BadgeOS_32k_50th_msbasic.rom) bleibt weiter verfügbar. Bis auf das Spiel, den Monitorbefehl P und dessen Zeile im Hilfetext sind die Adventure‑ROMs mit dem jeweiligen ROM ohne Spiel identisch; alle Einsprungadressen (Serial_Output, LED‑Treiber, BASIC) bleiben gleich.
+
+
+### Ohne neues EPROM: als Programm laden
+
+Das Spiel gibt es auch als RAM‑Programm (Ordner downloads/adventure): im Monitor 0400U<Return> eingeben, die Datei per XMODEM/CRC senden und mit 0400G<Return> starten.
+
+* 6502-adventureland-plus.bin – englisch, ANSI‑Farben (19864 Bytes)
+* 6502-adventureland-plus-mono.bin – englisch, ohne Steuerzeichen (18420 Bytes)
+* 6502-adventureland-plus_de.bin – deutsch, ANSI‑Farben (23498 Bytes)
+* 6502-adventureland-plus_de-mono.bin – deutsch, ohne Steuerzeichen (22042 Bytes)
+
+### Technik
+
+Das Spiel liegt gepackt (LZ77) im zuvor leeren ROM‑Bereich $8000–$BFFF. Der Monitorbefehl P entpackt es nach $0400 und startet es dort; nach dem Ende springt es in den Monitor zurück. Das Programm nutzt nur den gemeinsamen Befehlssatz aller 65C02‑Varianten und die ROM‑Routinen für serielle Ein‑/Ausgabe und LED‑Anzeige.
 
 ---
 
@@ -396,7 +516,8 @@ EhBASIC ist ein mächtiger Interpreter von Lee Davison. Er unterstützt Floating
 
 | Bereich   | Nutzung                            |
 |:--------- |:---------------------------------- |
-| `$00-$13` | EhBASIC                            |
+| `$00-$12`, `$5B-$DF`, `$FF` | Microsoft BASIC V2 |
+| `$14-$31`, `$40-$5A` | frei für eigene Programme |
 | `$32-$3F` | Monitor-Variablen                  |
 | `$E2-$E9` | LED-Treiber                        |
 | `$EA-$ED` | Serieller Treiber                  |
@@ -411,28 +532,41 @@ Um eigene Effekte zu programmieren, sind diese Adressen wichtig:
 * `Lscn` ($E4): Helligkeit/Scan-Speed. Setze auf 0, um den Monitor-Refresh zu stoppen und eigene Routinen zu nutzen.
 * `LEDchk1/2` ($E8/$E9): Checksummen ($A5/$5A). Wenn diese nicht stimmen, wird beim Reset der Standardtext geladen.
 
-#### Assemblieren des Quellcodes
+#### ROM-Aufteilung und Einsprungadressen
 
-Die Software ist in Module unterteilt (`sbc.asm` ist das Hauptfile).
-Nutze einen 6502 Macroassembler (z.B. den Simulator `6502.exe`):
+| Bereich | Inhalt |
+|:--|:--|
+| `$8000-$BFFF` | ungenutzt (`$00`) bzw. Adventureland+ (gepackt); Schreibzugriffe steuern die LED-Latches |
+| `$C000-$C1FF` | CRC-Tabelle (XMODEM) |
+| `$C200-$EA9B` | Microsoft BASIC V2 (Kaltstart `$C200`, Warmstart `$C203`) |
+| `$EA9C-$FFFF` | Serielle I/O, Monitor, LED-Treiber, XMODEM, Reset/IRQ – Adressen wie in der Vorgängerfirmware |
 
-1. Öffne `sbc.asm`.
-2. Setze "Extra byte after BRK" auf *deaktiviert*.
-3. Wähle Prozessor **65C02**.
-4. Kompiliere als Binärdatei/Hex für Startadresse `$8000` (32K ROM).
+Wichtige Routinen: `Serial_Output` `$EAE8`, `Serial_Input` `$EB35`, `Scan_Input` `$EB4C`, Monitor `$EC0D` (= `SYS 60429`).
+
+#### Quellcode
+
+* **Adventureland+:** vollständiger Quellcode im Ordner [adventure/](adventure/) (ca65, `make`).
+* **BadgeOS (Monitor, Treiber, XMODEM):** [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip) (Kowalski-Simulator `6502.exe`, Stand der Vorgängerfirmware mit EhBASIC).
+* **Microsoft BASIC V2:** [github.com/mist64/msbasic](https://github.com/mist64/msbasic).
 
 ---
 
 ## Downloads/Firmware/Manuals
 
-1. **Firmware (50th Edition):** [BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom) (BIN 32KB, unterstützt 7 LEDs)
-2. **Handbuch (Deutsch):** [Manual_50th_DE_2.6.pdf](https://github.com/FraEgg/The-MOS-6502-50th-Anniversary-Computer-Badge/blob/2.6/downloads/Maunal_50th_DE_2.6.pdf)
-3. **Handbuch (Englisch):** [Manual_50th_EN_2.6.pdf](https://github.com/FraEgg/The-MOS-6502-50th-Anniversary-Computer-Badge/blob/2.6/downloads/Manual_50th_EN_2.6.pdf)
-4. **Original Firmware:** [BadgeOS.zip](downloads/BadgeOS.zip) (nur 5 LEDs)
-5. **Schaltplan:** [Schematic_v2.6.pdf](downloads/Schematic_v2.6.pdf)
-6. **Gerber-Dateien:** [PCB Layout](gerber/)
-7. **BOM (Excel):** [Stückliste](bom/)
-8. **Treiber:** [CH340 USB Driver](https://www.arduined.eu/tag/ch340/)
+1. **Firmware mit Microsoft BASIC V2:** [BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom) (BIN 32KB für 27C256, unterstützt 7 LEDs)
+2. **Firmware mit Adventureland+:** acht Varianten (englisch/deutsch, Farbe/mono, Microsoft BASIC V2 oder EhBASIC) – siehe Tabelle im Abschnitt [Adventureland+](#adventureland-textadventure-im-rom); Prüfsummen in [ROM_MD5.txt](downloads/ROM_MD5.txt)
+3. **Adventureland+ als RAM-Programm:** [downloads/adventure/](downloads/adventure/) – Quellcode: [adventure/](adventure/)
+4. **Emulator im Browser:** [autodiscover.emden.net/50th.html](https://autodiscover.emden.net/50th.html) – das Badge in einer Emulation selbst testen, auch mit eigenen ROMs
+5. **Handbuch (Deutsch):** [Manual_50th_DE_2.7.pdf](downloads/Manual_50th_DE_2.7.pdf)
+6. **Handbuch (Englisch):** [Manual_50th_EN_2.7.pdf](downloads/Manual_50th_EN_2.7.pdf)
+7. **Vorgängerfirmware mit EhBASIC:** [BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom), Quellen [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip)
+8. **Original Firmware:** [BadgeOS.zip](downloads/BadgeOS.zip) (nur 5 LEDs)
+9. **Schaltplan:** [Schematic_v2.7.pdf](downloads/Schematic_v2.7.pdf)
+10. **Gerber-Dateien:** [PCB Layout](gerber/) (V2.7: 4 Lagen)
+11. **BOM (Excel):** [Stückliste](bom/) – interaktiv: [ibom.html](bom/ibom.html)
+12. **BASIC-Beispiele:** [basic/](basic/)
+13. **Treiber:** [CH340 USB Driver](https://www.arduined.eu/tag/ch340/)
+14. **Ältere Versionen:** Handbücher, Schaltpläne und Gerber-Dateien zu V2.2 und V2.6 liegen weiterhin in [downloads/](downloads/) und [gerber/](gerber/).
 
 ---
 
@@ -467,6 +601,17 @@ A: Das ist normal. Das Modul wird vom Akku versorgt, um den IRQ-Pin auf High zu 
 
 ---
 
+## Lizenzen
+
+Die Firmware enthält Software unter folgenden Lizenzen; die vollständigen Texte stehen im [Handbuch](downloads/Manual_50th_DE_2.7.pdf).
+
+* **Microsoft BASIC V2 – msbasic:** 2-Klausel-BSD-Lizenz, Copyright (c) Michael Steil and contributors ([github.com/mist64/msbasic](https://github.com/mist64/msbasic)).
+* **Microsoft BASIC for 6502 – Originalquelltext:** MIT-Lizenz, Copyright (c) Microsoft Corporation ([github.com/microsoft/BASIC-M6502](https://github.com/microsoft/BASIC-M6502)).
+* **Adventureland+:** 2-Klausel-BSD-Lizenz, Copyright (C) 1980 by Scott Adams, (C) 1993 by Morten Løhre, (C) 2019 by Richard Goedeken – Text in [adventure/LICENSE](adventure/LICENSE).
+* **BadgeOS (Monitor, Treiber, XMODEM):** Daryl Rictor – frei für nicht-kommerzielle Nutzung und Änderung; kommerzielle Nutzung nur mit schriftlicher Genehmigung des Autors.
+
+---
+
 ## Haftungsausschluss
 
 Dieses Projekt ist ein nicht-kommerzielles Hobbyprojekt. Der Nachbau und die Nutzung des **The MOS 6502 – 50th Anniversary Computer Badge** erfolgen ausschließlich auf eigenes Risiko. Es wird keinerlei Garantie für Funktion, Sicherheit, Vollständigkeit oder Fehlerfreiheit übernommen. Der Ersteller haftet nicht für Schäden, die aus dem Nachbau entstehen.
@@ -488,5 +633,7 @@ Vielen Dank!
 2. **Team MOS (Chuck Peddle, Bill Mensch, et al.):** Für die Erschaffung des 6502 ([team6502.org](https://www.team6502.org)).
 3. **Bill Mensch:** Gründer des Western Design Center ([westerndesigncenter.com](https://www.westerndesigncenter.com)).
 4. **Ben Eater:** Für seine inspirierenden "Build a 6502 computer" Videos ([eater.net/6502](https://eater.net/6502)).
-
-
+5. **Michael Steil:** Für msbasic, die Grundlage des Microsoft BASIC V2 auf diesem Badge ([github.com/mist64/msbasic](https://github.com/mist64/msbasic)).
+6. **Microsoft:** Für die Veröffentlichung des Quelltexts von 6502 BASIC unter der MIT-Lizenz ([github.com/microsoft/BASIC-M6502](https://github.com/microsoft/BASIC-M6502)).
+7. **Scott Adams, Morten Løhre & Richard Goedeken:** Für Adventureland bzw. 1802 Adventureland+, die Vorlage des Textadventures im ROM ([github.com/richard42/1802-adventureland-plus](https://github.com/richard42/1802-adventureland-plus)).
+8. **Hiroshi:** Für den SEG/LED-Fix (C9–C11) gegen das Geisterleuchten der Anzeige.

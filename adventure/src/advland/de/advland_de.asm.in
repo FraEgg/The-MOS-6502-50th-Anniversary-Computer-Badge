@@ -1,0 +1,365 @@
+; advland_de.asm.in - deutsche Fassung der Texte von Adventureland+
+;
+; Gleiche Syntax und gleiche Labels wie adventureland.asm.in / adventureland_data.asm.in
+; im Ordner 1802-adventureland-plus-master. tools/advland2ca65.py ersetzt für die
+; deutschen Varianten jeden englischen Text durch den gleichnamigen Text aus dieser
+; Datei; fehlt hier ein Text, bricht der Konverter ab.
+;
+; Regeln:
+;  - Nur ASCII: Umlaute als ae/oe/ue, scharfes S als ss (so muss man sie auch eintippen).
+;  - Die Kurznamen der tragbaren Gegenstände ("/AXE/" am Textende) bleiben englisch:
+;    sie werden nie angezeigt und gehören zur unveränderten Tabelle Array_NVS.
+;  - Raumtexte beginnen mit '*' (ganzer Satz), weil "Ich bin in einem ..." im Deutschen
+;    vom Geschlecht abhängt.
+;  - Zeilen höchstens 79 Zeichen, Umbruch mit \r\n wie im Original.
+;  - Die Zauberwörter AWAY und BUNYON bleiben, wie sie sind.
+;
+; Übersetzung: 6502 Port by FrankEggen@emden.net (mit Claude)
+
+;__________________________________________________________________________________________________
+; Meldungen aus adventureland.asm.in
+
+StartingMsg     BYTE        "\r\n\n{bold}{white}Willkommen bei \n Adventure+ \n {bgblue}(v1.2 2020-04-20, deutsch){noattr}\r\n\n"
+                BYTE        "Von: Scott Adams, Morten Lohre und Richard Goedeken\r\n"
+LoadQestion     BYTE        "{cyan}\r\nGespeichertes Spiel laden (J oder N)?{noattr} ", 0
+LoadFailedMsg   BYTE        "{bold}Leider wurde kein gespeichertes Spiel gefunden.\r\n{noattr}{cyan}Weiter mit einer Taste...{noattr}\r\n", 0
+LampEmptyMsg    BYTE        "{red}Deiner Lampe ist das Oel ausgegangen!{noattr}\r\n", 0
+LampLow1Msg     BYTE        "{red}Deiner Lampe geht in ",0
+LampLow2Msg     BYTE        " Zuegen das Oel aus!{noattr}\r\n",0
+InputPromptMsg  BYTE        "\r\n{cyan}Was soll ich tun? {noattr}",0
+InputError1Msg  BYTE        "{bold}Das Verb ",0
+InputError2Msg  BYTE        " kenne ich nicht!{noattr}\r\n", 0
+InputError3Msg  BYTE        "{bold}Ich weiss nicht, was ", 0
+InputError4Msg  BYTE        " ist!{noattr}\r\n", 0
+Look1Msg        BYTE        "{bold}{red}Ich sehe nichts.  Es ist zu dunkel!{noattr}\r\n", 0
+Look2Msg        BYTE        "Ich bin in: ", 0
+Look3Msg        BYTE        "\r\n\n{bold}{blue}Ich sehe hier:{noattr}\r\n", 0
+Look4Msg        BYTE        "\r\n{bold}{blue}Sichtbare Ausgaenge:{noattr}\r\n   ", 0
+Turn1Msg        BYTE        "{cyan}Wohin soll ich gehen? Nenne mir auch eine Richtung.{noattr}\r\n", 0
+Turn2Msg        BYTE        "{bold}{red}Warnung: Im Dunkeln herumzulaufen ist gefaehrlich!{noattr}\r\n", 0
+Turn3Msg        BYTE        "{red}In diese Richtung kann ich nicht gehen.{noattr}\r\n", 0
+Turn4Msg        BYTE        "{bold}{red}Ich bin gestuerzt und habe mir das Genick gebrochen.{noattr}\r\n", 0
+Turn5Msg        BYTE        "{red}Ich verstehe deinen Befehl nicht.{noattr}\r\n", 0
+Turn6Msg        BYTE        "{red}Das kann ich noch nicht tun.{noattr}\r\n", 0
+CarryDrop1Msg   BYTE        "{bold}Was?{noattr}\r\n", 0
+CarryDrop2Msg   BYTE        "{red}Das geht nicht. Ich trage schon zu viel!{noattr}\r\n", 0
+CarryDrop3Msg   BYTE        "{bold}OK, genommen.{noattr}\r\n", 0
+CarryDrop4Msg   BYTE        "{red}Das sehe ich hier nicht.{noattr}\r\n", 0
+CarryDrop5Msg   BYTE        "{bold}OK, abgelegt.{noattr}\r\n", 0
+CarryDrop6Msg   BYTE        "{red}Das trage ich nicht bei mir!{noattr}\r\n", 0
+CarryDrop7Msg   BYTE        "{red}Das steht nicht in meiner Macht.{noattr}\r\n", 0
+Action1Msg      BYTE        "{bold}{red}Ich bin tot...{noattr}\r\n", 0
+Action2Msg      BYTE        "{bold}Das Spiel ist jetzt vorbei.\r\n{noattr}{cyan}Noch ein Spiel? {noattr}",0
+Action3_1Msg    BYTE        "{bold}Ich habe {yellow}"
+Action3_2Msg    BYTE        "00 Schaetze{white} abgelegt.  Auf einer Skala\r\nvon 0 bis 99 ergibt das "
+Action3_3Msg    BYTE        "00.{noattr}\r\n", 0
+Action4Msg      BYTE        "{bold}Glueckwunsch! Du hast ein perfektes Spiel geschafft!\r\nDu bist ein kluger Abenteurer!\r\n{yellow}Lehn dich zurueck und goenn dir ein kuehles Getraenk, das hast du dir verdient.{white}\r\n\nDas Spiel ist jetzt vorbei.\r\n{noattr}{cyan}Noch ein Spiel? {noattr}",0
+Action5Msg      BYTE        "{bold}{blue}\r\nIch trage bei mir:{noattr}\r\n", 0
+Action6Msg      BYTE        "Nichts!", 0
+Action7Msg      BYTE        "{bold}Der Spielstand wurde im oberen Speicher gesichert.{noattr}\r\n", 0
+
+;__________________________________________________________________________________________________
+; Richtungen (6 x 8 Byte)
+
+Array_DIR   BYTE    "Norden",0,0, "Sueden",0,0, "Osten",0,0,0, "Westen",0,0, "Hoch",0,0,0,0, "Runter",0,0
+
+;__________________________________________________________________________________________________
+; Raeume
+
+RSS00_Msg   BYTE    " ", 0
+RSS01_Msg   BYTE    "*Ich bin in einem trostlosen Sumpf.", 0
+RSS02_Msg   BYTE    "*Ich sitze im Wipfel einer hohen Zypresse.", 0
+RSS03_Msg   BYTE    "*Ich bin in einem grossen, hohlen, feuchten Baumstumpf im Sumpf.", 0
+RSS04_Msg   BYTE    "*Ich bin in einer Wurzelkammer unter dem Stumpf.", 0
+RSS05_Msg   BYTE    "*Ich bin in einem halbdunklen Loch neben der Wurzelkammer.", 0
+RSS06_Msg   BYTE    "*Ich bin in einem langen, abfallenden Gang.", 0
+RSS07_Msg   BYTE    "*Ich bin in einer grossen Hoehle.", 0
+RSS08_Msg   BYTE    "*Ich bin in einem grossen achteckigen Raum.", 0
+RSS09_Msg   BYTE    "*Ich bin in einem koeniglichen Vorzimmer.", 0
+RSS10_Msg   BYTE    "*Ich stehe am Ufer eines Sees.", 0
+RSS11_Msg   BYTE    "*Ich bin in einem Wald.", 0
+RSS12_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS13_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS14_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS15_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS16_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS17_Msg   BYTE    "*Ich bin in einem Labyrinth aus Gruben.", 0
+RSS18_Msg   BYTE    "*Ich bin am Grund einer Schlucht.  Ueber mir sind 2 Simse. Einer hat ein\r\nzugemauertes Fenster.", 0
+RSS19_Msg   BYTE    "*Ich stehe auf einem schmalen Sims ueber einer Schlucht. Auf der anderen Seite\r\nist ein {bold}Thron{noattr}saal.", 0
+RSS20_Msg   BYTE    "*Ich bin in einem koeniglichen Gemach.", 0
+RSS21_Msg   BYTE    "*Ich stehe auf einem schmalen Sims am Thronsaal.\r\nAuf der anderen Seite der Schlucht ist ein weiterer Sims.", 0
+RSS22_Msg   BYTE    "*Ich bin in einem Thronsaal.", 0
+RSS23_Msg   BYTE    "*Ich bin auf einer sonnigen Wiese.", 0
+RSS24_Msg   BYTE    "*{bold}Ich glaube, ich stecke in echten Schwierigkeiten.  Hier ist ein Kerl mit\r\neiner Mistgabel!{noattr}", 0
+RSS25_Msg   BYTE    "*Ich bin in einem versteckten Hain.", 0
+RSS26_Msg   BYTE    "*Ich bin in einem Treibsand-Moor.", 0
+RSS27_Msg   BYTE    "*Ich bin im RAM-Speicher eines IBM-PC.  Ich bin falsch abgebogen!", 0
+RSS28_Msg   BYTE    "*Ich sitze auf einem Ast im Wipfel einer alten Eiche.\r\nIm Osten sehe ich eine Wiese hinter einem See.", 0
+RSS29_Msg   BYTE    " ", 0
+RSS30_Msg   BYTE    " ", 0
+RSS31_Msg   BYTE    " ", 0
+RSS32_Msg   BYTE    " ", 0
+RSS33_Msg   BYTE    "*Ich bin in einem grossen, nebligen Raum mit seltsamen Buchstaben ueber den\r\nAusgaengen.", 0
+
+;__________________________________________________________________________________________________
+; Meldungen
+
+MSS00_Msg   BYTE    " ", 0
+MSS01_Msg   BYTE    "Nichts passiert...", 0
+MSS02_Msg   BYTE    "{bold}Ich betrachte aufmerksam das feine Muster des Netzes und sehe ueberrascht\r\ndie Worte: {cyan}FAELLE IHN!{noattr}", 0
+MSS03_Msg   BYTE    "{bold}Gluck gluck gluck. Mir war gar nicht klar, wie durstig ich war!{noattr}", 0
+MSS04_Msg   BYTE    "{bold}Der Drache schnaubt und grollt, er riecht etwas Widerliches. Er verzieht das\r\nGesicht, oeffnet die Augen, sieht mich direkt an und greift an!{noattr}", 0
+MSS05_Msg   BYTE    "{bold}Ich schleudere die Axt auf die Tuer, und die wirbelnde Klinge kracht in das\r\nSchloss und zertruemmert es. Die Tuer schwingt auf.{noattr}", 0
+MSS06_Msg   BYTE    "{bold}Ich ziehe am Griff, aber es hilft nichts; die Tuer ist mit einem\r\nVorhaengeschloss gesichert.{noattr}", 0
+MSS07_Msg   BYTE    "{bold}Ich sah etwas aufblitzen, als die Baumkrone zu Boden krachte. Etwas ist\r\nin den Aesten verloren gegangen.{noattr}", 0
+MSS08_Msg   BYTE    "{bold}Ich schwinge die Axt wieder und wieder. Hack! Hack! Hack! Nach ein paar\r\nMinuten kippt der riesige Baum um. BAUM FAELLT...{noattr}", 0
+MSS09_Msg   BYTE    "{bold}Ein kurzes Pusten loescht die Lampe.{noattr}", 0
+MSS10_Msg   BYTE    "{bold}Die Lampe springt an und taucht den Raum in ein sanftes, warmes Licht.{noattr}", 0
+MSS11_Msg   BYTE    "{bold}Als ich das Netz einsammle, schiesst die Spinne herbei und beisst mich in\r\ndie Hand!{noattr}", 0
+MSS12_Msg   BYTE    "{bold}{red}Meine Milbenbisse haben sich jetzt entzuendet.{noattr}", 0
+MSS13_Msg   BYTE    "{bold}{red}Die Milbenbisse haben meinen ganzen Koerper verfaulen lassen.{noattr}", 0
+MSS14_Msg   BYTE    "{bold}Der Baer trottet zum Honig, schlabbert ihn gierig auf\r\nund schlaeft dann ein.{noattr}", 0
+MSS15_Msg   BYTE    "{bold}{red}Die Bienen summen laut, umschwirren mich wuetend und fangen an, mich\r\nueberall zu stechen...{noattr}", 0
+MSS16_Msg   BYTE    "{bold}Ich habe kein Gefaess, in das ich es tun kann!{noattr}", 0
+MSS17_Msg   BYTE    "{bold}Mir faellt gerade auf, dass das Summen aufgehoert hat. Die Bienen sind\r\nalle in der Flasche erstickt.{noattr}", 0
+MSS18_Msg   BYTE    "{bold}Ich spreche das {magenta}Zauber{white}wort, und mir wird schwindlig. Die Welt dreht sich\r\num mich, und ich schliesse die Augen. Nach ein paar ruhigen Atemzuegen oeffne\r\nich sie und stelle fest, dass ich woanders bin.{noattr}", 0
+MSS19_Msg   BYTE    "{bold}Ich habe nichts, womit ich das Gas anzuenden kann!{noattr}", 0
+MSS20_Msg   BYTE    "{bold}Der Gasschlauch explodiert mit einem lauten KNALL! Langsam legt sich eine\r\nStaubwolke.{noattr}", 0
+MSS21_Msg   BYTE    "{bold}{red}Der Gasschlauch explodiert heftig in meinen Haenden und wirft mich nach\r\nhinten. Ich schlage mit dem Kopf irgendwo auf.{noattr}", 0
+MSS22_Msg   BYTE    "{bold}Eine unheimliche blaue Flamme leuchtet ein paar Sekunden und erlischt. Das\r\nwar huebsch, hat dir aber nicht viel geholfen.{noattr}", 0
+MSS23_Msg   BYTE    "{bold}Fffffffff. Das ganze Sumpfgas entweicht aus dem Weinschlauch.{noattr}", 0
+MSS24_Msg   BYTE    "{bold}Ich glaube nicht, dass das brennt.{noattr}", 0
+MSS25_Msg   BYTE    "{bold}Wie soll ich denn ueber die Schlucht kommen? Springen?!{noattr}", 0
+MSS26_Msg   BYTE    "{bold}Ehrlich gesagt habe ich dafuer zu viel Angst vor dem Baeren. Ich muss ihn\r\nerst hier wegbekommen.{noattr}", 0
+MSS27_Msg   BYTE    "{bold}Verschwende keinen {yellow}*HONIG*{white}.  Werde lieber wuetend.  Ver-DAMM-te {red}Lava{white}!{noattr}", 0
+MSS28_Msg   BYTE    "{bold}Die Bienen entkommen laut summend aus der Flasche. Der Baer hoert sie, sieht\r\nmich wuetend an und {red}stuermt auf mich los{white}!{noattr}", 0
+MSS29_Msg   BYTE    "{bold}Ich giesse die Flasche aus, ihr Inhalt versickert im Boden.{noattr}", 0
+MSS30_Msg   BYTE    "{cyan}Sag mir mit nur einem Wort, auf was ich die Axt werfen soll.{noattr}", 0
+MSS31_Msg   BYTE    "{bold}Ich schleudere die Axt wirbelnd auf den Baeren, aber er weicht zur Seite aus,\r\nund dann hoere ich ein KLIRREN! Oh nein, etwas ist zerbrochen.{noattr}", 0
+MSS32_Msg   BYTE    "{bold}Ich raffe einen Arm voll Ziegel zusammen und aechze unter der Last. Die sind\r\nschwer!{noattr}", 0
+MSS33_Msg   BYTE    "{bold}Mit aller Kraft springe ich heldenhaft vom Sims, aber ich trage zu viel\r\nGewicht, schaffe es nicht hinueber und stuerze in die Schlucht.{noattr}", 0
+MSS34_Msg   BYTE    "Um das Spiel zu beenden, sage -{bold}ENDE{noattr}-", 0
+MSS35_Msg   BYTE    "{bold}{red}Der Spiegel rutscht mir aus den Haenden, faellt auf den Boden und\r\nzerspringt in tausend Stuecke.{noattr}", 0
+MSS36_Msg   BYTE    "{bold}Der Spiegel rutscht mir aus den Haenden, landet aber wie durch ein Wunder\r\nweich auf dem Teppich. Dann beginnt er zu leuchten, und eine Botschaft\r\nerscheint: ", "{yellow}DRACHE STICHE{noattr}", 0
+MSS37_Msg   BYTE    "{bold}{red}Du hast *ALLE* Schaetze verloren.{noattr}", 0
+MSS38_Msg   BYTE    "{bold}Ich habe die Axt nicht bei mir. Versuche 'INVENTAR'!{noattr}", 0
+MSS39_Msg   BYTE    "{bold}Die Axt prallt wild von der dicken Haut des Drachen ab.\r\nDer Drache wacht nicht einmal auf.{noattr}", 0
+MSS40_Msg   BYTE    "{bold}Der verkrustete Schlamm ist getrocknet und von meinem Arm abgefallen.{noattr}", 0
+MSS41_Msg   BYTE    "{bold}Als ich schreie, dreht sich der Baer mit erschrockener Miene zu mir um.\r\nDabei verliert er das Gleichgewicht und stuerzt vom Sims!{noattr}", 0
+MSS42_Msg   BYTE    "{bold}Die Botschaft verblasst nach ein paar Sekunden. Ich verstehe nicht, was\r\ndas bedeutet, aber ich hoffe, du schon!{noattr}", 0
+MSS43_Msg   BYTE    "{bold}Die Bienen umschwirren den Drachen, der von dem unablaessigen Summen aufwacht\r\nund davonfliegt...{noattr}", 0
+MSS44_Msg   BYTE    "{bold}Das magische Oel hat eine {yellow}Zauberlampe{white} angezogen, die in deinen Haenden\r\nerscheint. Die Lampe ist jetzt voll Oel und brennt mit blauer Flamme.{noattr}", 0
+MSS45_Msg   BYTE    "{bold}{red}Argh! Mich haben Milben gebissen! Ich hasse diese Viecher. Das kann nicht\r\ngut sein.{noattr}", 0
+MSS46_Msg   BYTE    "{bold}Es sieht genau so aus, wie ich es erwartet habe. Vielleicht sollte ich\r\ndorthin gehen?{noattr}", 0
+MSS47_Msg   BYTE    "{bold}Vielleicht, wenn ich etwas werfe?...{noattr}", 0
+MSS48_Msg   BYTE    "{bold}{red}Der arme Fisch liegt ohne Wasser auf dem Trockenen und ist jetzt gestorben.\r\nSo ein Pech.{noattr}", 0
+MSS49_Msg   BYTE    "{bold}Ein leuchtender Dschinn erscheint, {yellow}laesst etwas Glaenzendes fallen{white} und\r\nverschwindet wieder.{noattr}", 0
+MSS50_Msg   BYTE    "{bold}Ein Dschinn erscheint und sagt: ",34,"{red}Mann, bist du gierig!{white}\" Er nimmt etwas\r\nund verschwindet!{noattr}", 0
+MSS51_Msg   BYTE    "{bold}NEIN!  Das ist zu {red}heiss{noattr}", 0
+MSS52_Msg   BYTE    "{bold}Von hier unten komme ich auf keinen Fall zu den Simsen hinauf.{noattr}", 0
+MSS53_Msg   BYTE    "{bold}Versuch es im Sumpf.{noattr}", 0
+MSS54_Msg   BYTE    "{bold}Benutze nicht das Verb 'sage'. Gib mir einfach nur ein Wort.{noattr}", 0
+MSS55_Msg   BYTE    "{bold}Versuche:  SCHAU,SPRING,SCHWIMM,KLETTER,WIRF,FINDE,GEH,NIMM,INVENTAR,PUNKTE,HILFE.{noattr}", 0
+MSS56_Msg   BYTE    "{bold}Nur 3 Dinge wecken den Drachen. Eines davon ist {red}gefaehrlich{white}!{noattr}", 0
+MSS57_Msg   BYTE    "Wenn du einen Tipp brauchst, versuche '{bold}HILFE{noattr}'.", 0
+MSS58_Msg   BYTE    "{bold}Lies das Schild auf der Wiese!{noattr}", 0
+MSS59_Msg   BYTE    "{bold}Hier brauchst du vielleicht {magenta}Zauber{white}worte.{noattr}", 0
+MSS60_Msg   BYTE    "{bold}Eine laute, tiefe Stimme droehnt von ueberall her und sagt:{noattr}", 0
+MSS61_Msg   BYTE    "{bold}BITTE LASS ES IN RUHE!{noattr}", 0
+MSS62_Msg   BYTE    "{bold}Ich halte es fuer keine gute Idee, das zu werfen.{noattr}", 0
+MSS63_Msg   BYTE    "{bold}Medizin hilft gegen Bisse.{noattr}", 0
+MSS64_Msg   BYTE    "{bold}Tut mir leid, aber ich kann es hier nirgends finden.{noattr}", 0
+MSS65_Msg   BYTE    "Schaetze haben einen {bold}{yellow}*{noattr} im Namen.  Sage '{bold}PUNKTE{noattr}'", 0
+MSS66_Msg   BYTE    "{bold}SPRENGE ES{noattr}", 0
+MSS67_Msg   BYTE    "{bold}Der {yellow}goldene Fisch{white} windet sich aus deinen Haenden und gleitet zurueck in\r\nden See.{noattr}", 0
+MSS68_Msg   BYTE    "{bold}Igitt. Die glitschige Pampe stinkt zum Himmel. Aber sie in die Milbenbisse\r\nzu reiben tut gut.{noattr}", 0
+MSS69_Msg   BYTE    "{bold}Das schmeckt koestlich! Aber jetzt, wo es weg ist, fehlt es mir. Vielleicht\r\nwar das keine so gute Idee.{noattr}", 0
+MSS70_Msg   BYTE    "{bold}Argh! Diese Milbenbisse jucken wie verrueckt! Kratzen tut ein paar Sekunden\r\ngut, aber dann werden sie {red}noch schlimmer{white}.{noattr}", 0
+MSS71_Msg   BYTE    "{bold}Die Lampe brennt schon.{noattr}", 0
+MSS72_Msg   BYTE    "{bold}Der dicke Perserteppich rollt sich aus, und ich huepfe darauf. Ich denke nur\r\nan das {magenta}Zauber{white}wort, da hebt er mich hoch und fliegt davon...{noattr}", 0
+MSS73_Msg   BYTE    "{bold}Ich schwimme in den See hinaus, aber ich trage zu viel und {red}gehe unter{white}, also\r\nschwimme ich zurueck ans Ufer.{noattr}", 0
+MSS74_Msg   BYTE    "{bold}Ich bin nicht sicher, ob es eine gute Idee ist, den Drachen anzugreifen.{noattr}", 0
+MSS75_Msg   BYTE    "{bold}Ich gehe nicht in die {red}Lava{white}! Geh du doch in die {red}Lava{white}! Viel zu heiss.{noattr}", 0
+MSS76_Msg   BYTE    "{bold}Ich sehe hier nichts, wo man schwimmen koennte.{noattr}", 0
+MSS77_Msg   BYTE    "{bold}Ich halte den leeren Schlauch ueber den blubbernden Sumpf, ziehe ihn auf und\r\nsauge das Gas hinein.{noattr}", 0
+MSS78_Msg   BYTE    "{bold}Ich locke ein paar Bienen in die leere Flasche, ohne gestochen zu werden!{noattr}", 0
+MSS79_Msg   BYTE    "{bold}Ich wuchte die Ziegel zur {red}Lava{white}, sie fallen hinein, bilden einen Behelfsdamm\r\nund stoppen den {red}Lava{white}strom.", 0
+MSS80_Msg   BYTE    "{bold}OK, abgelegt.{noattr}\r\n", 0
+
+;__________________________________________________________________________________________________
+; Gegenstaende (Kurzname am Ende bleibt englisch, siehe oben)
+
+IAS00_Msg   BYTE    " ", 0
+IAS01_Msg   BYTE    "Dunkles Loch", 0
+IAS02_Msg   BYTE    "*{bold}{red}TOPF VOLL RUBINE{noattr}*/RUB/", 0
+IAS03_Msg   BYTE    "Spinnennetz mit einer Schrift darin.", 0
+IAS04_Msg   BYTE    "Hohler {bold}Stumpf{noattr} und Reste eines gefaellten Baums.", 0
+IAS05_Msg   BYTE    "Zypresse", 0
+IAS06_Msg   BYTE    "Wasser", 0
+IAS07_Msg   BYTE    "Uebel riechender Schlamm/MUD/", 0
+IAS08_Msg   BYTE    "*{bold}{yellow}GOLDENER FISCH{noattr}*/FIS/", 0
+IAS09_Msg   BYTE    "Messinglampe ({yellow}brennt{noattr})/LAM/", 0
+IAS10_Msg   BYTE    "Altmodische Messinglampe/LAM/", 0
+IAS11_Msg   BYTE    "Axt (rostig, mit einem {magenta}Zauber{white}wort darauf: {bold}BUNYON{noattr})/AXE/", 0
+IAS12_Msg   BYTE    "Flasche (mit Wasser gefuellt)/BOT/", 0
+IAS13_Msg   BYTE    "Leere Flasche/BOT/", 0
+IAS14_Msg   BYTE    "Schluesselbund mit Dietrichen/KEY/", 0
+IAS15_Msg   BYTE    "Schild: SCHAETZE HIER ABLEGEN (sage '{bold}PUNKTE{noattr}')", 0
+IAS16_Msg   BYTE    "Tuer (verschlossen)", 0
+IAS17_Msg   BYTE    "Tuer (offen, dahinter ein {bold}Gang{noattr})", 0
+IAS18_Msg   BYTE    "Sumpfgas", 0
+IAS19_Msg   BYTE    "*{bold}{yellow}GOLDENES NETZ{noattr}*/NET/", 0
+IAS20_Msg   BYTE    "{bold}{red}Milbenbisse{noattr}", 0
+IAS21_Msg   BYTE    "{bold}{red}Entzuendete Milbenbisse{noattr}", 0
+IAS22_Msg   BYTE    "Treibender Fleck aus oeligem Schleim", 0
+IAS23_Msg   BYTE    "*{bold}{yellow}KOENIGLICHER HONIG{noattr}*/HON/", 0
+IAS24_Msg   BYTE    "Grosse afrikanische Bienen", 0
+IAS25_Msg   BYTE    "Duenner Schwarzbaer", 0
+IAS26_Msg   BYTE    "Flasche (darin summen Bienen)/BOT/", 0
+IAS27_Msg   BYTE    "Grosser schlafender Drache", 0
+IAS28_Msg   BYTE    "Feuerzeug aus Stein und Stahl/FLI/", 0
+IAS29_Msg   BYTE    "*{bold}{blue}DICKER PERSERTEPPICH{noattr}*/RUG/", 0
+IAS30_Msg   BYTE    "Schild: {magenta}ZAUBER{white}WORT IST {bold}AWAY{noattr}. SCHAU LA -(Rest des Schilds fehlt)", 0
+IAS31_Msg   BYTE    "Weinschlauch (prall voll Sumpfgas)/BLA/", 0
+IAS32_Msg   BYTE    "Zugemauertes Fenster", 0
+IAS33_Msg   BYTE    "Schild: MANCHMAL IST SCHLAMM GUT, MANCHMAL...", 0
+IAS34_Msg   BYTE    "Strom aus {red}Lava{noattr}", 0
+IAS35_Msg   BYTE    "Zugemauertes Fenster, in dessen Mitte ein Loch gesprengt ist;\r\ndahinter ein schmaler {bold}{white}Sims{noattr}", 0
+IAS36_Msg   BYTE    "Lose Ziegelsteine", 0
+IAS37_Msg   BYTE    "*{bold}{yellow}GOLDENE KRONE{noattr}*/CRO/", 0
+IAS38_Msg   BYTE    "*{bold}ZAUBERSPIEGEL{noattr}*/MIR/", 0
+IAS39_Msg   BYTE    "Duenner Schwarzbaer (schlaeft)", 0
+IAS40_Msg   BYTE    "Leerer Weinschlauch/BLA/", 0
+IAS41_Msg   BYTE    "Glasscherben", 0
+IAS42_Msg   BYTE    "{bold}{red}Milben{noattr}/CHI/", 0
+IAS43_Msg   BYTE    "Duenner Schwarzbaer (tot)", 0
+IAS44_Msg   BYTE    "*{bold}DRACHENEIER{noattr}* (sehr selten)/EGG/", 0
+IAS45_Msg   BYTE    "Behelfsdamm aus einem Haufen Ziegel, der die {red}Lava{noattr} aufhaelt.", 0
+IAS46_Msg   BYTE    "*{bold}{green}JUWELENFRUCHT{noattr}*/FRU/", 0
+IAS47_Msg   BYTE    "*{bold}{blue}KLEINE STATUE EINES BLAUEN OCHSEN{noattr}*/OX/", 0
+IAS48_Msg   BYTE    "*{bold}DIAMANTRING{noattr}*/RIN/", 0
+IAS49_Msg   BYTE    "*{bold}DIAMANTARMBAND{noattr}*/BRA/", 0
+IAS50_Msg   BYTE    "Kunstvolle Felsgravur mit der Botschaft: ALADIN WAR HIER", 0
+IAS51_Msg   BYTE    "Schild: VORHOELLE.  FINDE DEN RICHTIGEN AUSGANG UND LEBE WIEDER!", 0
+IAS52_Msg   BYTE    "Rauchendes Loch.  Drachenstuecke und Blut.", 0
+IAS53_Msg   BYTE    "Schild: SCHWIMMEN VERBOTEN", 0
+IAS54_Msg   BYTE    "Pfeil (zeigt nach unten)", 0
+IAS55_Msg   BYTE    "Toter goldener Fisch/FIS/", 0
+IAS56_Msg   BYTE    "*{bold}{red}FEUERSTEIN{noattr}* (jetzt kalt)/FIR/", 0
+IAS57_Msg   BYTE    "Schild: PAULS PLATZ", 0
+IAS58_Msg   BYTE    "Baeume", 0
+IAS59_Msg   BYTE    " ", 0
+IAS60_Msg   BYTE    " ", 0
+
+;__________________________________________________________________________________________________
+; Wortlisten des deutschen Parsers (nur in dieser Datei, nicht im Original)
+;
+;   VERB nr WORT ...     NOUN nr WORT ...     SKIP WORT ...
+;
+; nr ist die Verb- bzw. Nomen-Nummer des Originals (Index in Array_NVS), auf die sich
+; die Befehlstabelle Array_C bezieht. Ein Tabellenwort passt, wenn die Eingabe damit
+; BEGINNT ("GEH" passt auf GEH, GEHE, GEHEN); mit '=' am Ende muss die Eingabe genau so
+; lauten ("N=" passt nur auf N). Hoechstens 7 Zeichen je Wort. Es gilt der erste Treffer,
+; deshalb stehen laengere Woerter vor kuerzeren mit gleichem Anfang.
+; SKIP-Woerter (Artikel, Praepositionen) werden zwischen Verb und Nomen uebersprungen.
+; Als Nomen gilt das erste bekannte Wort hinter dem Verb ("NIMM DEN GOLDENEN FISCH").
+; Ausnahme: Nomen 19 (AUS) zaehlt nur beim Verb 14 und hat dort Vorrang, damit
+; "LAMPE AUS" und "MACH LAMPE AUS" loeschen, "GIESSE WASSER AUS" aber Wasser meint.
+;
+; Verben 7, 32, 49, 50 (BEAR, DRAGON, WINDOW, DOOR) sind die Ein-Wort-Antworten auf die
+; Frage, worauf die Axt geworfen werden soll.
+
+;;WORDS
+VERB  1 GEH LAUF RENN KLETTER BETRET STEIG KRIECH
+VERB  6 SPRING HUEPF
+VERB  7 BAER
+VERB  8 HACK FAELL SCHNEID SAEG
+VERB 10 NIMM NEHM HOL GREIF FANG HEB PACK SAMMEL
+VERB 14 ZUEND ANZUEND ENTZUEN LAMPE LICHT BRENN MACH SCHALT
+VERB 18 LEG ABLEG LASS LEER SCHUETT GIESS STELL
+VERB 22 STOP HALT
+VERB 23 AWAY
+VERB 24 WIRF WERF
+VERB 25 SCHLEUD
+VERB 26 ENDE BEEND QUIT SCHLUSS AUFHOER
+VERB 27 SCHWIMM BADE
+VERB 28 REIB RUBBEL POLIER
+VERB 29 SCHAU SIEH SEH GUCK UNTERSU BETRACH UMSEH
+VERB 32 DRACHE
+VERB 33 PUNKT SCORE STAND WERTUNG
+VERB 34 INVENT I=
+VERB 35 SPEICHE SICHER SAVE
+VERB 36 WECK WEKK
+VERB 37 AUFSCHL SCHLIES ENTRIEG
+VERB 38 LIES LESE
+VERB 39 OEFFN
+VERB 40 ANGREIF ATTACK TOET KAEMPF SCHLAG ERSCHLA
+VERB 42 TRINK ISS ESSE FRISS
+VERB 44 BUNYON
+VERB 45 FIND SUCH WO=
+VERB 47 HILF HELP
+VERB 48 SAG SPRICH
+VERB 49 FENSTER
+VERB 50 TUER TUR=
+VERB 51 SCHREI RUF BRUELL KREISCH
+VERB 54 NORD N=
+VERB 55 SUED S=
+VERB 56 OST O=
+VERB 57 WEST W=
+VERB 58 HOCH RAUF HINAUF OBEN AUFWAER H=
+VERB 59 RUNTER HINUNTE HINAB UNTEN ABWAERT R=
+
+NOUN  1 NORD N=
+NOUN  2 SUED S=
+NOUN  3 OST O=
+NOUN  4 WEST W=
+NOUN  5 HOCH RAUF HINAUF OBEN AUFWAER H=
+NOUN  6 RUNTER HINUNTE HINAB UNTEN ABWAERT R=
+NOUN  7 NETZ
+NOUN  8 FISCH
+NOUN  9 AWAY
+NOUN 10 SPIEGEL
+NOUN 11 AXT BEIL
+NOUN 13 WASSER
+NOUN 14 FLASCHE
+NOUN 15 SPIEL
+NOUN 16 LOCH
+NOUN 17 LAMPE AN=
+NOUN 19 AUS=
+NOUN 20 TUER TUR=
+NOUN 21 SCHLAMM MATSCH MEDIZIN
+NOUN 23 BIENE
+NOUN 24 PUNKT SCORE
+NOUN 25 GAS SUMPFGA
+NOUN 26 FEUERZ ZUNDER STAHL
+NOUN 27 EIER EI=
+NOUN 28 OEL SCHLEIM
+NOUN 30 SCHLUES DIETRIC
+NOUN 31 HILF
+NOUN 32 BUNYON
+NOUN 33 INVENT
+NOUN 34 SIMS VORSPRU KANTE
+NOUN 35 THRON
+NOUN 36 KRONE
+NOUN 37 ZIEGEL STEINE
+NOUN 38 BAER
+NOUN 39 DRACHE
+NOUN 40 TEPPICH PERSER
+NOUN 41 RUBIN TOPF
+NOUN 42 HONIG
+NOUN 43 FRUCHT FRUECHT JUWEL OBST
+NOUN 44 OCHSE STATUE OX=
+NOUN 45 RING
+NOUN 46 MILBE BISS
+NOUN 48 ARMBAND ARMREIF
+NOUN 49 SCHILD
+NOUN 50 SCHLAUC WEINSCH BLASE
+NOUN 51 SPINN GEWEBE SCHRIFT
+NOUN 53 SUMPF
+NOUN 54 LAVA
+NOUN 55 UM= UMHER HERUM
+NOUN 56 GANG HALLE FLUR
+NOUN 57 BAUM STUMPF BAUMSTU EICHE ZYPRESS
+NOUN 59 FEUERST
+
+SKIP DER DIE DAS DEN DEM DES EIN EINE EINEN EINEM EINER NACH IN INS ZU ZUM ZUR AUF MIT DURCH

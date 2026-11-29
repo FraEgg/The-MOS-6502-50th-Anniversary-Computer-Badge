@@ -1,0 +1,15 @@
+
+
+Ziel deines Abenteuers ist es, Schaetze zu finden und sie an den richtigen
+Ort zu bringen, um Punkte zu sammeln.  Ich bin dein Klon.  Gib mir Befehle
+aus Verb und Nomen, z.B. GEH OST, NIMM SCHLUESSEL, KLETTER BAUM,
+SPEICHER SPIEL, INVENTAR, FINDE AXT, SCHAU, LAMPE AN, LAMPE AUS, ENDE usw.
+Umlaute bitte als AE, OE, UE schreiben und SS statt scharfem S.
+
+Fuer manches brauchst du besondere Gegenstaende, aber ich bin sicher, dass du
+ein guter Abenteurer bist und das herausfindest (das ist ja der halbe Spass
+an diesem Spiel).
+
+Beachte: Die Gegenrichtung fuehrt nicht immer dorthin zurueck, wo du warst.
+
+VIEL SPASS BEIM ABENTEUER!!!
