@@ -1,0 +1,34 @@
+# Changelog
+
+## 2.7 (2026-11-29)
+
+### Hardware – PCB 2.7 (05/2026)
+- New: C9, C10, C11 (100 pF) from A7, A3, A0 to ground ("Hiroshi's SEG/LED fix"). They suppress
+  interference at the logic ICs and prevent ghosting on SEG3, SEG7 and the LEDs. The capacitors are
+  optional – fit them if parts of the segment display glow dimly all the time.
+- The board now has four layers. Dimensions are unchanged.
+- R5 (charging resistor) is 10 Ω.
+- BOM v2.7 lists manufacturer and part number for each part, with search links to Mouser and DigiKey.
+  U1: W27E257-12 (or any 27C256).
+
+### Firmware
+- `BadgeOS_32k_50th_msbasic.rom`: BadgeOS with Microsoft BASIC V2 (Commodore BASIC V2 level),
+  LOAD/SAVE via XMODEM, protection against uploads beyond $7FFF.
+- New: eight firmware variants with the text adventure **Adventureland+** in ROM, started with the
+  monitor command `P` – with Microsoft BASIC V2 or EhBASIC, in English or German, with ANSI colours
+  or without control codes. Build date 2026-11-29, checksums in `downloads/ROM_MD5.txt`.
+  These adventure ROMs have been tested in the emulator.
+- Adventureland+ is also available as a RAM program (`downloads/adventure/`, load with `0400U`,
+  start with `0400G`); the complete source code is in `adventure/`.
+- The firmware runs on all PCB versions.
+
+### Documentation
+- README (English/German) and manuals `Manual_50th_EN_2.7.pdf` / `Manual_50th_DE_2.7.pdf` updated.
+- BASIC examples converted to decimal numbers for Microsoft BASIC V2; the EhBASIC versions are in
+  `basic/ehbasic/`.
+- Browser emulator: https://autodiscover.emden.net/50th.html
+
+## 2.6 (2025-12-28)
+- Final version 2.6 of PCB, BOM and manuals; firmware `BadgeOS_32k_50th.rom` with EhBASIC.
+
+Earlier versions: see the branches `2.0` and `2.2`.

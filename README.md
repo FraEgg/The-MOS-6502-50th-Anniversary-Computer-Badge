@@ -567,6 +567,7 @@ Important routines: `Serial_Output` `$EAE8`, `Serial_Input` `$EB35`, `Scan_Input
 12. **BASIC examples:** [basic/](basic/)
 13. **Driver:** [CH340 USB Driver](https://www.arduined.eu/tag/ch340/)
 14. **Older versions:** manuals, schematics and Gerber files for V2.2 and V2.6 remain in [downloads/](downloads/) and [gerber/](gerber/).
+15. **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
