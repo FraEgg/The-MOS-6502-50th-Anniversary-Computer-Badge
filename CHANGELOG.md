@@ -18,6 +18,10 @@
   monitor command `P` – with Microsoft BASIC V2 or EhBASIC, in English or German, with ANSI colours
   or without control codes. Build date 2026-11-29, checksums in `downloads/ROM_MD5.txt`.
   These adventure ROMs have been tested in the emulator.
+- During the game the badge shows its state: the 7-segment display shows the treasures stored and the
+  remaining lamp oil (`t03L125`) and briefly `dEAd`, `dArK`, `SAVEd` or `13 donE`; the LEDs show lamp lit
+  (yellow), oil low (orange), danger (red), game saved (green) and inventory full (blue), and the two
+  white LEDs alternate while the game waits for input. Your own scrolling text is restored on quitting.
 - Adventureland+ is also available as a RAM program (`downloads/adventure/`, load with `0400U`,
   start with `0400G`); the complete source code is in `adventure/`.
 - The firmware runs on all PCB versions.

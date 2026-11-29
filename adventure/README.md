@@ -43,6 +43,19 @@ Needs cc65 (2.19 or newer) and Python 3. The results are identical to the files 
 
 With an adventure ROM (see `downloads/`) simply enter `P` in the monitor.
 
+## Display and LEDs
+
+While the game is running, the badge shows its state:
+
+* **7-segment display:** `t03L125` means 3 treasures stored and lamp oil for 125 turns.
+  Shown briefly: `dEAd`, `dArK`, `SAVEd`, at the end `13 donE`
+  (German version: `tot`, `dunKEL`, `GESICH`, `13 SIEG`).
+* **LEDs:** yellow = lamp is lit, orange = oil is running low (fewer than 25 turns),
+  red = danger (dark without light, or just died), green = game saved and no move since,
+  blue = inventory full (5 items). The two white LEDs alternate while the game waits for input.
+* Your own scrolling text is saved when the game starts and restored when you quit.
+  After a reset in the middle of the game, set a new text with the monitor command `S`.
+
 ## License
 
 2-clause BSD, see `LICENSE`.
@@ -86,6 +99,20 @@ früheren, kürzeren Wort verdeckt wird.
 3. Start mit `0400G`. Ende mit `ENDE` (englisch `QUIT`), danach `N`.
 
 Mit einem Adventure-ROM (siehe `downloads/`) genügt `P` im Monitor.
+
+## Anzeige und LEDs
+
+Während das Spiel läuft, zeigt das Badge den Spielstand:
+
+* **7-Segment-Anzeige:** `t03L125` bedeutet 3 abgelegte Schätze und Lampenöl für 125 Züge.
+  Kurz eingeblendet werden `tot`, `dunKEL`, `GESICH` und am Ende `13 SIEG`
+  (englische Fassung: `dEAd`, `dArK`, `SAVEd`, `13 donE`).
+* **LEDs:** gelb = Lampe brennt, orange = Öl wird knapp (weniger als 25 Züge),
+  rot = Gefahr (dunkel ohne Licht oder gerade gestorben), grün = gespeichert und seither kein Zug,
+  blau = Inventar voll (5 Gegenstände). Die beiden weißen LEDs wechseln sich ab, solange das Spiel
+  auf eine Eingabe wartet.
+* Deine eigene Laufschrift wird beim Start gesichert und beim Beenden wiederhergestellt.
+  Nach einem Reset mitten im Spiel setzt Du mit dem Monitorbefehl `S` einen neuen Text.
 
 ## Lizenz
 
