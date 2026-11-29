@@ -436,8 +436,8 @@ Die Firmware‑Varianten mit „adventure“ im Namen enthalten zusätzlich zu M
 
 ### Starten und beenden
 
-* P<Return> im Monitor startet das Spiel (nur „P“ allein; P* bleibt das geschützte Herunterfahren).
-* Alternativ: 8000G<Return> im Monitor, SYS 32768 in Microsoft BASIC oder CALL 32768 in EhBASIC.
+* `P<Return>` im Monitor startet das Spiel (nur „P“ allein; `P*` bleibt das geschützte Herunterfahren).
+* Alternativ: `8000G<Return>` im Monitor, SYS 32768 in Microsoft BASIC oder CALL 32768 in EhBASIC.
 * Beenden mit QUIT (deutsch: ENDE) und danach N – du landest wieder im Monitor.
 
 Achtung: Beim Start wird das Spiel aus dem ROM ins RAM ab $0400 entpackt. Ein BASIC‑Programm oder Maschinenprogramm, das dort liegt, wird überschrieben – vorher mit SAVE bzw. dem Monitorbefehl X sichern.
@@ -450,6 +450,7 @@ Achtung: Beim Start wird das Spiel aus dem ROM ins RAM ab $0400 entpackt. Ein BA
 ...
 Tell me what to do? GO EAST
 I'm in a sunny meadow.
+```
 
 ### Befehle
 
@@ -492,17 +493,17 @@ Es gibt das Spiel englisch oder deutsch, mit ANSI‑Farben oder ohne Steuerzeich
 | [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom) | EhBASIC 2.22 | deutsch | ANSI-Farben | `2c5c259cfc3cc0cb56337e68741845d4` |
 | [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom) | EhBASIC 2.22 | deutsch | mono | `b72308a8ae385aed6b1de2a10b8b7d97` |
 
-Die Firmware ohne Spiel (BadgeOS_32k_50th_msbasic.rom) bleibt weiter verfügbar. Bis auf das Spiel, den Monitorbefehl P und dessen Zeile im Hilfetext sind die Adventure‑ROMs mit dem jeweiligen ROM ohne Spiel identisch; alle Einsprungadressen (Serial_Output, LED‑Treiber, BASIC) bleiben gleich.
+Die Firmware ohne Spiel ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom)) bleibt weiter verfügbar. Bis auf das Spiel, den Monitorbefehl P und dessen Zeile im Hilfetext sind die Adventure‑ROMs mit dem jeweiligen ROM ohne Spiel identisch; alle Einsprungadressen (Serial_Output, LED‑Treiber, BASIC) bleiben gleich.
 
 
 ### Ohne neues EPROM: als Programm laden
 
-Das Spiel gibt es auch als RAM‑Programm (Ordner downloads/adventure): im Monitor 0400U<Return> eingeben, die Datei per XMODEM/CRC senden und mit 0400G<Return> starten.
+Das Spiel gibt es auch als RAM‑Programm (Ordner [downloads/adventure](downloads/adventure/)): im Monitor `0400U<Return>` eingeben, die Datei per XMODEM/CRC senden und mit `0400G<Return>` starten.
 
-* 6502-adventureland-plus.bin – englisch, ANSI‑Farben (19864 Bytes)
-* 6502-adventureland-plus-mono.bin – englisch, ohne Steuerzeichen (18420 Bytes)
-* 6502-adventureland-plus_de.bin – deutsch, ANSI‑Farben (23498 Bytes)
-* 6502-adventureland-plus_de-mono.bin – deutsch, ohne Steuerzeichen (22042 Bytes)
+* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin) – englisch, ANSI‑Farben (19864 Bytes)
+* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin) – englisch, ohne Steuerzeichen (18420 Bytes)
+* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin) – deutsch, ANSI‑Farben (23498 Bytes)
+* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin) – deutsch, ohne Steuerzeichen (22042 Bytes)
 
 ### Technik
 
