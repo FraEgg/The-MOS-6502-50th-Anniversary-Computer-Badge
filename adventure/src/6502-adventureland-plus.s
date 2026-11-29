@@ -6,6 +6,7 @@
 ; Morten Løhre / Richard Goedeken basiert. Die Spiellogik folgt Routine für
 ; Routine dem 1802-Original (Namen in Klammern); Tabellen und Texte kommen
 ; unverändert aus 1802-adventureland-plus-master/ (tools/advland2ca65.py).
+; Original: https://github.com/richard42/1802-adventureland-plus
 ;
 ;   Copyright (C) 1980 by Scott Adams, All Rights Reserved.
 ;   Copyright (C) 1993 by Morten Løhre, All Rights Reserved.

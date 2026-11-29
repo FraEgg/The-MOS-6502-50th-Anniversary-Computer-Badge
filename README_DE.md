@@ -431,7 +431,7 @@ Im Ordner [basic/](basic/) findest Du LED-Lauflichter als Beispiele (Dezimalzahl
 
 ## Adventureland+ (Textadventure im ROM)
 
-Die Firmware‑Varianten mit „adventure“ im Namen enthalten zusätzlich zu Monitor und BASIC das Textadventure Adventureland+ – Scott Adams’ Klassiker „Adventureland“, hier als Portierung von „1802 Adventureland+“ (Richard Goedeken, 2019/2020, aufbauend auf der Fassung von Morten Løhre). Deine Aufgabe: 13 Schätze finden und am richtigen Ort ablegen. Gespielt wird im seriellen Terminal (9600 8N1); die 7‑Segment‑Anzeige und die LEDs des Badge zeigen dabei den Spielstand.
+Die Firmware‑Varianten mit „adventure“ im Namen enthalten zusätzlich zu Monitor und BASIC das Textadventure Adventureland+ – Scott Adams’ Klassiker „Adventureland“, hier als Portierung von [„1802 Adventureland+“](https://github.com/richard42/1802-adventureland-plus) (Richard Goedeken, 2019/2020, aufbauend auf der Fassung von Morten Løhre). Deine Aufgabe: 13 Schätze finden und am richtigen Ort ablegen. Gespielt wird im seriellen Terminal (9600 8N1); die 7‑Segment‑Anzeige und die LEDs des Badge zeigen dabei den Spielstand.
 
 
 ### Starten und beenden
@@ -608,7 +608,7 @@ Die Firmware enthält Software unter folgenden Lizenzen; die vollständigen Text
 
 * **Microsoft BASIC V2 – msbasic:** 2-Klausel-BSD-Lizenz, Copyright (c) Michael Steil and contributors ([github.com/mist64/msbasic](https://github.com/mist64/msbasic)).
 * **Microsoft BASIC for 6502 – Originalquelltext:** MIT-Lizenz, Copyright (c) Microsoft Corporation ([github.com/microsoft/BASIC-M6502](https://github.com/microsoft/BASIC-M6502)).
-* **Adventureland+:** 2-Klausel-BSD-Lizenz, Copyright (C) 1980 by Scott Adams, (C) 1993 by Morten Løhre, (C) 2019 by Richard Goedeken – Text in [adventure/LICENSE](adventure/LICENSE).
+* **Adventureland+:** 2-Klausel-BSD-Lizenz, Copyright (C) 1980 by Scott Adams, (C) 1993 by Morten Løhre, (C) 2019 by Richard Goedeken – Original: [github.com/richard42/1802-adventureland-plus](https://github.com/richard42/1802-adventureland-plus), Text in [adventure/LICENSE](adventure/LICENSE).
 * **BadgeOS (Monitor, Treiber, XMODEM):** Daryl Rictor – frei für nicht-kommerzielle Nutzung und Änderung; kommerzielle Nutzung nur mit schriftlicher Genehmigung des Autors.
 
 ---
