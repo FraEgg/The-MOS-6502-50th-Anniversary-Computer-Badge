@@ -8,8 +8,9 @@
   optional – fit them if parts of the segment display glow dimly all the time.
 - The board now has four layers. Dimensions are unchanged.
 - R5 (charging resistor) is 10 Ω.
-- BOM v2.7 lists manufacturer and part number for each part, with search links to Mouser and DigiKey.
-  U1: W27E257-12 (or any 27C256).
+- BOM v2.7 lists manufacturer, part number and package for each part, with search links to Mouser and
+  DigiKey. U1: W27E257-12 (or any 27C256). The IC sockets for U1 and U2 (turned pins, gold-plated) are
+  listed as separate items. LED8 (power) is the same type as LED2 (5 mm).
 
 ### Firmware
 - `BadgeOS_32k_50th_msbasic.rom`: BadgeOS with Microsoft BASIC V2 (Commodore BASIC V2 level),

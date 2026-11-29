@@ -126,36 +126,38 @@ The column “Source” links to a search for the manufacturer part number at Mo
 |:----:|:--|:--|:--:|:--|:--|:--|
 | 1 | U1 | 27C256 or W27E257-12 (Socket) | 1 | EPROM 256 KiBit (Socket) | DIP-28_W15.24mm | [Mouser](https://www.mouser.com/c/?q=W27E257-12) · [DigiKey](https://www.digikey.com/en/products/result?keywords=W27E257-12) |
 | 2 | U2 | W65C02S (Socket) | 1 | W65C02S 8–bit Microprocessor | DIP-40_W15.24mm_Socket | [Mouser](https://www.mouser.com/c/?q=W65C02S6TPG-14) · [DigiKey](https://www.digikey.com/en/products/result?keywords=W65C02S6TPG-14) |
-| 3 | U3 | 74HC139 | 1 | Dual 2-to-4 line decoder/demultiplexer | SOP-16_4.4x10.4mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=SN74HC139PWR) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SN74HC139PWR) |
-| 4 | U4 | CY62256N | 1 | 256-Kbit (32 K × 8) Static RAM | SOP-28_8.4x18.16mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=CY62256NLL-55SNXIT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=CY62256NLL-55SNXIT) |
-| 5 | U5 | MAX690xPA | 1 | IC SUPERVISOR 1 CHANNEL 8DIP | DIP-8_W7.62mm | [Mouser](https://www.mouser.com/c/?q=MAX690EPA%2B) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MAX690EPA%2B) |
-| 6 | U6,U7 | 74HC273 | 2 | IC FF D-TYPE SINGLE 8BIT 20SOIC | SOIC-20W_7.5x12.8mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=74HC273D%2C653) · [DigiKey](https://www.digikey.com/en/products/result?keywords=74HC273D%2C653) |
-| 7 | R1,R6 | 10K | 2 | Metal Film Resistors 10K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FAD10K0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FAD10K0) |
-| 8 | R2-R4 | 3K3 | 3 | Metal Film Resistors 3K3 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC3K30) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC3K30) |
-| 9 | R5 | 10R | 1 | Metal Film Resistors 10R 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC10R0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC10R0) |
-| 10 | R7 | 2K | 1 | Metal Film Resistors 2K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC2K00) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC2K00) |
-| 11 | C1,C4-C8 | 0.1uF | 6 | CAP CER 0.1UF 50V Z5U RADIAL | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=C322C104M5U5TA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=C322C104M5U5TA) |
-| 12 | C2,C3 | 470uF | 2 | Electrolytic Caps LOW IMPEDANCE | CP_Radial_D8.0mm_P3.50mm | [Mouser](https://www.mouser.com/c/?q=16ZLH470MEFC8X11.5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=16ZLH470MEFC8X11.5) |
-| 13 | C9-C11 | 100pF | 3 | CAP CER 100PF 50V RADIAL (optional) | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=K101K15X7RF5UH5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=K101K15X7RF5UH5) |
-| 14 | D1-D3 | 1N5817 | 3 | 20V 1A Schottky Barrier Rectifier | D_DO-41_SOD81 | [Mouser](https://www.mouser.com/c/?q=Taiwan%20Semiconductor%201N5817) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Taiwan%20Semiconductor%201N5817) |
-| 15 | X1 | 2MHz | 1 | XTAL OSC XO 2.0000MHZ HCMOS TTL | Oscillator_DIP-14 | [Mouser](https://www.mouser.com/c/?q=MXO45-3C-2M0000) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MXO45-3C-2M0000) |
-| 16 | LED1,7 | WHITE | 2 | White LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=SSL-LX5093UWW) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SSL-LX5093UWW) |
-| 17 | LED2 | RED | 1 | Red LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
-| 18 | LED3 | ORANGE | 1 | Orange LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL-5223) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL-5223) |
-| 19 | LED4 | YELLOW | 1 | Yellow LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP57YYD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP57YYD) |
-| 20 | LED5 | GREEN | 1 | Green LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP56BGD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP56BGD) |
-| 21 | LED6 | BLUE | 1 | Blue LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP7083QBD-G) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP7083QBD-G) |
-| 22 | LED8 | Power | 1 | Red LED Indication (Power) 2.3V | LED_D3.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
-| 23 | SEG1-7 | SC39-11EWA | 7 | 7-segment display, com. cathode | Sx39-1xxxxx | [Mouser](https://www.mouser.com/c/?q=SC39-11EWA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SC39-11EWA) |
-| 24 | SW1 | Reset | 1 | SWITCH TACTILE SPST-NO | SW_PUSH_6mm | [Mouser](https://www.mouser.com/c/?q=MJTP1230) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MJTP1230) |
-| 25 | SW2 | ON/OFF | 1 | SWITCH SLIDE DPDT 300MA 6V | JS202011CQN | [Mouser](https://www.mouser.com/c/?q=JS202011CQN) · [DigiKey](https://www.digikey.com/en/products/result?keywords=JS202011CQN) |
-| 26 | J1 | 5V DC-DC | 1 | 0.9-5V To 5V Step-Up Module | THT | [AliExpress](https://de.aliexpress.com/item/1005005624977910.html) |
-| 27 | J2 | CH340N | 1 | CH340N SOP8 USB to TTL module | USB-to-TTL-Modul | [AliExpress](https://de.aliexpress.com/item/1005009386863437.html) |
-| 28 | J3 | Header | 1 | Generic connector, 01x05 | PinHeader 1x05 | - |
-| 29 | JP1 | *WD/MOS | 1 | Solder Jumper, 2-pole, open | - | - |
-| 30 | JP2 | Charging | 1 | Solder Jumper, 2-pole, closed | - | - |
-| 31 | BT1 | 3x AA | 1 | Holder 3x AA (Warning: NiCd only!) | Keystone_3xAA | [Mouser](https://www.mouser.com/c/?q=Keystone%202464) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%202464) |
-| 32 | BT2 | CR2032 | 1 | Holder CR2032 (Backup) | Panasonic_CR2032 | [Mouser](https://www.mouser.com/c/?q=Keystone%20106) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%20106) |
+| 3 | U1 (socket) | IC socket DIP-28 | 1 | IC socket, turned pins, gold-plated | DIP-28_W15.24mm | - |
+| 4 | U2 (socket) | IC socket DIP-40 | 1 | IC socket, turned pins, gold-plated | DIP-40_W15.24mm | - |
+| 5 | U3 | 74HC139 | 1 | Dual 2-to-4 line decoder/demultiplexer | SOP-16_4.4x10.4mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=SN74HC139PWR) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SN74HC139PWR) |
+| 6 | U4 | CY62256N | 1 | 256-Kbit (32 K × 8) Static RAM | SOP-28_8.4x18.16mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=CY62256NLL-55SNXIT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=CY62256NLL-55SNXIT) |
+| 7 | U5 | MAX690xPA | 1 | IC SUPERVISOR 1 CHANNEL 8DIP | DIP-8_W7.62mm | [Mouser](https://www.mouser.com/c/?q=MAX690EPA%2B) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MAX690EPA%2B) |
+| 8 | U6,U7 | 74HC273 | 2 | IC FF D-TYPE SINGLE 8BIT 20SOIC | SOIC-20W_7.5x12.8mm_P1.27mm | [Mouser](https://www.mouser.com/c/?q=74HC273D%2C653) · [DigiKey](https://www.digikey.com/en/products/result?keywords=74HC273D%2C653) |
+| 9 | R1,R6 | 10K | 2 | Metal Film Resistors 10K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FAD10K0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FAD10K0) |
+| 10 | R2-R4 | 3K3 | 3 | Metal Film Resistors 3K3 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC3K30) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC3K30) |
+| 11 | R5 | 10R | 1 | Metal Film Resistors 10R 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC10R0) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC10R0) |
+| 12 | R7 | 2K | 1 | Metal Film Resistors 2K 1/4W 1% | Axial | [Mouser](https://www.mouser.com/c/?q=RNMF14FTC2K00) · [DigiKey](https://www.digikey.com/en/products/result?keywords=RNMF14FTC2K00) |
+| 13 | C1,C4-C8 | 0.1uF | 6 | CAP CER 0.1UF 50V Z5U RADIAL | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=C322C104M5U5TA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=C322C104M5U5TA) |
+| 14 | C2,C3 | 470uF | 2 | Electrolytic Caps LOW IMPEDANCE | CP_Radial_D8.0mm_P3.50mm | [Mouser](https://www.mouser.com/c/?q=16ZLH470MEFC8X11.5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=16ZLH470MEFC8X11.5) |
+| 15 | C9-C11 | 100pF | 3 | CAP CER 100PF 50V RADIAL (optional) | C_Disc_D4.7mm_W2.5mm | [Mouser](https://www.mouser.com/c/?q=K101K15X7RF5UH5) · [DigiKey](https://www.digikey.com/en/products/result?keywords=K101K15X7RF5UH5) |
+| 16 | D1-D3 | 1N5817 | 3 | 20V 1A Schottky Barrier Rectifier | D_DO-41_SOD81 | [Mouser](https://www.mouser.com/c/?q=Taiwan%20Semiconductor%201N5817) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Taiwan%20Semiconductor%201N5817) |
+| 17 | X1 | 2MHz | 1 | XTAL OSC XO 2.0000MHZ HCMOS TTL | Oscillator_DIP-14 | [Mouser](https://www.mouser.com/c/?q=MXO45-3C-2M0000) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MXO45-3C-2M0000) |
+| 18 | LED1,7 | WHITE | 2 | White LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=SSL-LX5093UWW) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SSL-LX5093UWW) |
+| 19 | LED2 | RED | 1 | Red LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
+| 20 | LED3 | ORANGE | 1 | Orange LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL-5223) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL-5223) |
+| 21 | LED4 | YELLOW | 1 | Yellow LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP57YYD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP57YYD) |
+| 22 | LED5 | GREEN | 1 | Green LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP56BGD) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP56BGD) |
+| 23 | LED6 | BLUE | 1 | Blue LED Indication 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=WP7083QBD-G) · [DigiKey](https://www.digikey.com/en/products/result?keywords=WP7083QBD-G) |
+| 24 | LED8 | Power | 1 | Red LED Indication (Power) 2.3V | LED_D5.0mm | [Mouser](https://www.mouser.com/c/?q=LTL2F3VEKNT) · [DigiKey](https://www.digikey.com/en/products/result?keywords=LTL2F3VEKNT) |
+| 25 | SEG1-7 | SC39-11EWA | 7 | 7-segment display, com. cathode | Sx39-1xxxxx | [Mouser](https://www.mouser.com/c/?q=SC39-11EWA) · [DigiKey](https://www.digikey.com/en/products/result?keywords=SC39-11EWA) |
+| 26 | SW1 | Reset | 1 | SWITCH TACTILE SPST-NO | SW_PUSH_6mm | [Mouser](https://www.mouser.com/c/?q=MJTP1230) · [DigiKey](https://www.digikey.com/en/products/result?keywords=MJTP1230) |
+| 27 | SW2 | ON/OFF | 1 | SWITCH SLIDE DPDT 300MA 6V | JS202011CQN | [Mouser](https://www.mouser.com/c/?q=JS202011CQN) · [DigiKey](https://www.digikey.com/en/products/result?keywords=JS202011CQN) |
+| 28 | J1 | 5V DC-DC | 1 | 0.9-5V To 5V Step-Up Module | THT | [AliExpress](https://de.aliexpress.com/item/1005005624977910.html) |
+| 29 | J2 | CH340N | 1 | CH340N SOP8 USB to TTL module | USB-to-TTL-Modul | [AliExpress](https://de.aliexpress.com/item/1005009386863437.html) |
+| 30 | J3 | Header | 1 | Generic connector, 01x05 | PinHeader 1x05 | - |
+| 31 | JP1 | *WD/MOS | 1 | Solder Jumper, 2-pole, open | - | - |
+| 32 | JP2 | Charging | 1 | Solder Jumper, 2-pole, closed | - | - |
+| 33 | BT1 | 3x AA | 1 | Holder 3x AA (Warning: NiCd only!) | Keystone_3xAA | [Mouser](https://www.mouser.com/c/?q=Keystone%202464) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%202464) |
+| 34 | BT2 | CR2032 | 1 | Holder CR2032 (Backup) | Panasonic_CR2032 | [Mouser](https://www.mouser.com/c/?q=Keystone%20106) · [DigiKey](https://www.digikey.com/en/products/result?keywords=Keystone%20106) |
 
 #### Notes:
 
