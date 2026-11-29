@@ -2,7 +2,7 @@
 
 ## A Retro Computer in Badge Format for 8-Bit 6502 Fans
 
-By Frank Eggen (Version 2.7 – firmware with Microsoft BASIC V2 and Adventureland+)
+By Frank Eggen
 
 👉 [German Version](README_DE.md)
 
