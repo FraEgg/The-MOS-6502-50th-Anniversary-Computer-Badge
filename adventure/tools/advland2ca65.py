@@ -5,10 +5,10 @@ Liest aus 1802-adventureland-plus-master/ (A18-Syntax, unverändert):
   adventureland_data.asm.in   Spieltabellen und Texte
   adventureland.asm.in        nur den Abschnitt "Read-only Data" (Meldungen)
   splashscreen-none.txt       Titelbild + Anleitung (ASCII)
-  xlate_ansi.txt / xlate_none.txt   Farb-Platzhalter {bold} ... wie im Original-Build (sed)
+  xlate_ansi.txt              Farb-Platzhalter {bold} ... wie im Original-Build (sed)
 
-Schreibt src/advland/data-ansi.inc und data-none.inc (englisch) sowie
-data-ansi-de.inc und data-none-de.inc (deutsch). Die deutsche Fassung ersetzt die Texte
+Schreibt src/advland/data-ansi.inc (englisch) und data-ansi-de.inc (deutsch); eine Fassung
+ohne Farbe gibt es nicht mehr, das Spiel filtert die Steuersequenzen zur Laufzeit. Die deutsche Fassung ersetzt die Texte
 durch die gleichnamigen aus src/advland/de/advland_de.asm.in, hängt die Wortlisten des
 deutschen Parsers an und nimmt die Anleitung aus src/advland/de/anleitung_de.txt.
 Aufruf:  python3 tools/advland2ca65.py      (oder: make advdata)
@@ -333,7 +333,7 @@ def main():
     }
 
     for lang in ('en', 'de'):
-        for variant in ('ansi', 'none'):
+        for variant in ('ansi',):
             rules = load_xlate(f'xlate_{variant}.txt')
             name = f'data-{variant}' + ('-de' if lang == 'de' else '')
             repl = de_texts if lang == 'de' else None

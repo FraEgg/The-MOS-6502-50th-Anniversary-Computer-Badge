@@ -33,6 +33,14 @@
   frames per second) and restores the previous setting on exit. All eight adventure ROMs and the four
   RAM programs were rebuilt; the checksums in `downloads/ROM_MD5.txt` are new.
 
+### Firmware update 2026-11-30 (2)
+- Adventureland+ now asks at start whether the terminal displays ANSI colours (`Y`/`N`, German
+  version `J`/`N`). With `N` the game leaves out all control sequences; the output is then exactly
+  that of the former mono variants. The separate mono ROMs and mono RAM programs are therefore gone:
+  there are now four adventure ROMs (Microsoft BASIC V2 or EhBASIC, English or German) and two RAM
+  programs. File names of the remaining ROMs are unchanged, the checksums in
+  `downloads/ROM_MD5.txt` are new. Tested in the emulator.
+
 ### Documentation
 - README (English/German) and manuals `Manual_50th_EN_2.7.pdf` / `Manual_50th_DE_2.7.pdf` updated.
 - BASIC examples converted to decimal numbers for Microsoft BASIC V2; the EhBASIC versions are in

@@ -17,7 +17,7 @@ tables and texts are converted from the original files.
 | Path | Content |
 |:-----|:--------|
 | `src/6502-adventureland-plus.s` | the game (65SC02 assembly, ca65) |
-| `src/6502-adventureland-plus-mono.s`, `_de.s`, `_de-mono.s` | variants: no ANSI codes / German |
+| `src/6502-adventureland-plus_de.s` | German variant (includes the same source) |
 | `src/advland/data-*.inc` | **generated** tables and texts (`make data`) |
 | `src/advland/de/` | German texts, word lists of the German parser, instructions |
 | `tools/advland2ca65.py` | converts the 1802 data files to ca65 |
@@ -40,6 +40,9 @@ Needs cc65 (2.19 or newer) and Python 3. The results are identical to the files 
 1. Terminal 9600 8N1, no flow control.
 2. Monitor: `0400U`, send the `.bin` file with XMODEM/CRC.
 3. Start with `0400G`. Quit with `QUIT` (German: `ENDE`), then `N`.
+
+When it starts, the game asks whether your terminal displays ANSI colours. Answer `N` for a
+terminal without ANSI support: the game then sends plain text without any control sequences.
 
 With an adventure ROM (see `downloads/`) simply enter `P` in the monitor.
 
@@ -97,6 +100,9 @@ früheren, kürzeren Wort verdeckt wird.
 1. Terminal 9600 8N1, keine Flusssteuerung.
 2. Monitor: `0400U`, die `.bin`-Datei per XMODEM/CRC senden.
 3. Start mit `0400G`. Ende mit `ENDE` (englisch `QUIT`), danach `N`.
+
+Beim Start fragt das Spiel, ob Dein Terminal ANSI-Farben darstellt. Antworte mit `N`, wenn es das
+nicht kann: Das Spiel sendet dann reinen Text ohne Steuersequenzen.
 
 Mit einem Adventure-ROM (siehe `downloads/`) genügt `P` im Monitor.
 

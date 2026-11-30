@@ -441,11 +441,13 @@ The firmware variants with “adventure” in their name contain, in addition to
 * `P<Return>` in the monitor starts the game (only “P” on its own; `P*` is still the protected shutdown).
 * Alternatively: `8000G<Return>` in the monitor, SYS 32768 in Microsoft BASIC or CALL 32768 in EhBASIC.
 * Quit with QUIT (German version: ENDE) followed by N – you are back in the monitor.
+* First the game asks whether your terminal displays ANSI colours. Answer Y (German version: J) to play in colour; with N the game sends plain text without control codes – for terminals that do not know ANSI sequences.
 
 Caution: when started, the game is unpacked from ROM into RAM from $0400. A BASIC program or machine program located there is overwritten – save it first with SAVE or the monitor command X.
 
 ```
 >P
+ANSI color terminal (Y/N)? Y
 +---------------------------+
 | A D V E N T U R E L A N D |
 +---------------------------+
@@ -481,19 +483,15 @@ Your own scrolling text is saved when the game starts and restored when you quit
 
 ### Firmware variants with the adventure
 
-The game is available in English or German, with ANSI colours or without control codes (for terminals that do not display ANSI sequences), each with Microsoft BASIC V2 or EhBASIC. All images are 32 KB and intended for a 27C256:
+The game is available in English or German, each with Microsoft BASIC V2 or EhBASIC. The game asks at start whether your terminal displays ANSI colours – separate variants without colour are no longer needed. All images are 32 KB and intended for a 27C256:
 
 
-| File | BASIC | Adventure | Terminal | MD5 |
-|:--|:--|:--|:--|:--|
-| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom?raw=true) | Microsoft BASIC V2 | English | ANSI colours | `1dffb23a081a32d9a18c0288a508c88c` |
-| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom?raw=true) | Microsoft BASIC V2 | English | mono | `aa7b36e11a1b6fc25df7b1fcb25f0bc0` |
-| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom?raw=true) | Microsoft BASIC V2 | German | ANSI colours | `d5a814d24041419077b6985fd1b687b8` |
-| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom?raw=true) | Microsoft BASIC V2 | German | mono | `9fa4be639c6695c1815166e9868a70d7` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom?raw=true) | EhBASIC 2.22 | English | ANSI colours | `3aac73aa501bb93730a26f2049e4164c` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom?raw=true) | EhBASIC 2.22 | English | mono | `4839f290638f86599527aa68a408d0f6` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom?raw=true) | EhBASIC 2.22 | German | ANSI colours | `4a870a2989108ccc788b3af1a24980ae` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom?raw=true) | EhBASIC 2.22 | German | mono | `049789dc384643ab17ce676b3a197644` |
+| File | BASIC | Adventure | MD5 |
+|:--|:--|:--|:--|
+| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom?raw=true) | Microsoft BASIC V2 | English | `71998b7572b0b838c38dedbd48d674a2` |
+| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom?raw=true) | Microsoft BASIC V2 | German | `9d0d1e2ee30dc6d992ee1ff2d72b1c12` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom?raw=true) | EhBASIC 2.22 | English | `610c59a735350486632c3d8d5d48e447` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom?raw=true) | EhBASIC 2.22 | German | `e1c7e89fc7dbea93bf7bce5988de992d` |
 
 The firmware without the game ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true)) remains available. Apart from the game, the monitor command P and its line in the help text, the adventure ROMs are identical to the respective ROM without the game; all entry addresses (Serial_Output, LED driver, BASIC) stay the same.
 
@@ -502,10 +500,8 @@ The firmware without the game ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_
 
 The game is also available as a RAM program (folder [downloads/adventure](downloads/adventure/)): enter `0400U<Return>` in the monitor, send the file via XMODEM/CRC and start it with `0400G<Return>`.
 
-* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin?raw=true) – English, ANSI colours (19870 bytes)
-* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin?raw=true) – English, no control codes (18426 bytes)
-* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin?raw=true) – German, ANSI colours (23504 bytes)
-* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin?raw=true) – German, no control codes (22048 bytes)
+* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin?raw=true) – English (19984 bytes)
+* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin?raw=true) – German (23628 bytes)
 
 ### Technical notes
 
@@ -557,7 +553,7 @@ Important routines: `Serial_Output` `$EAE8`, `Serial_Input` `$EB35`, `Scan_Input
 ## Downloads/Firmware/Manuals
 
 1. **Firmware with Microsoft BASIC V2:** [BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true) (BIN 32KB for 27C256, supports 7 LEDs)
-2. **Firmware with Adventureland+:** eight variants (English/German, colour/mono, Microsoft BASIC V2 or EhBASIC) – see the table in the section [Adventureland+](#adventureland-text-adventure-in-rom); checksums in [ROM_MD5.txt](downloads/ROM_MD5.txt)
+2. **Firmware with Adventureland+:** four variants (English/German, Microsoft BASIC V2 or EhBASIC) – see the table in the section [Adventureland+](#adventureland-text-adventure-in-rom); checksums in [ROM_MD5.txt](downloads/ROM_MD5.txt)
 3. **Adventureland+ as a RAM program:** [downloads/adventure/](downloads/adventure/) – source code: [adventure/](adventure/)
 4. **Emulator in the browser:** [fraegg.github.io/…/emulator](https://fraegg.github.io/The-MOS-6502-50th-Anniversary-Computer-Badge/emulator/) – test the badge yourself in an emulation, also with your own ROMs
 5. **Manual (German):** [Manual_50th_DE_2.7.pdf](downloads/Manual_50th_DE_2.7.pdf?raw=true)

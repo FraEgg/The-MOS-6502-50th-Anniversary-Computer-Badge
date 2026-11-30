@@ -15,10 +15,10 @@
 ;   Lizenz (BSD, 2 Klauseln): 1802-adventureland-plus-master/LICENSE
 ;
 ; Laden: 0400U (XMODEM-CRC)   Start: 0400G   Ende: QUIT, dann N -> Monitor
-; Varianten: 6502-adventureland-plus.bin          englisch, ANSI-Farben
-;            6502-adventureland-plus-mono.bin     englisch, ohne Steuerzeichen
-;            6502-adventureland-plus_de.bin       deutsch (ADV_DE), ANSI-Farben
-;            6502-adventureland-plus_de-mono.bin  deutsch, ohne Steuerzeichen
+; Varianten: 6502-adventureland-plus.bin     englisch
+;            6502-adventureland-plus_de.bin  deutsch (ADV_DE)
+; Beim Start fragt das Spiel, ob das Terminal ANSI-Farben kann. Bei "Nein" lässt die
+; Textausgabe alle Steuersequenzen (ESC [ ... Buchstabe) weg (visible/cout).
 ; Die deutsche Fassung hat eigene Texte und Wortlisten (src/advland/de/) und einen
 ; eigenen Wortvergleich in getinput (Wortanfang statt 3 Buchstaben, Füllwörter).
 ;
@@ -43,17 +43,11 @@
 ; ---------------------------------------------------------------------
         .rodata
 .ifdef ADV_DE
-  .ifdef ADV_NOCOLOR
-        .include "advland/data-none-de.inc"
-  .else
         .include "advland/data-ansi-de.inc"
-  .endif
+ColorMsg: .byte $0D,$0A,"Kann das Terminal ANSI-Farben (J/N)? ",0
 .else
-  .ifdef ADV_NOCOLOR
-        .include "advland/data-none.inc"
-  .else
         .include "advland/data-ansi.inc"
-  .endif
+ColorMsg: .byte $0D,$0A,"ANSI color terminal (Y/N)? ",0
 .endif
 
 STATE_LOC  = $7F80              ; gesicherter Spielstand
@@ -119,6 +113,9 @@ ac_n:   .res 1                  ; action: Zähler
 ac_j:   .res 1
 ac_len: .res 1                  ; Inventar: Zeilenlänge
 ac_ne:  .res 1                  ;           etwas getragen
+ac_il:  .res 1                  ;           sichtbare Länge des Gegenstands
+mono:   .res 1                  ; Bit 7 = 1: Terminal ohne Farbe, Steuersequenzen weglassen
+escf:   .res 1                  ; Bit 7 = 1: Ausgabe steckt mitten in einer Steuersequenz
 ck_sum: .res 1                  ; Prüfbytes des Spielstands
 ck_xor: .res 1
 savedflag: .res 1               ; Spielstand gesichert/geladen und seither kein Zug
@@ -160,6 +157,13 @@ start:  tsx
         lda #0
         jsr showword
 
+        stz mono                ; Farbe oder nicht? Die Frage selbst hat keine Steuerzeichen.
+        stz escf
+        print ColorMsg
+        jsr yesno
+        bne @color
+        dec mono                ; $FF: ab jetzt ohne Steuersequenzen
+@color:
         jsr clearscreen         ; Titelbild, Taste, Anleitung (im Original der ROM-Lader)
         print SplashMsg
         jsr getkey
@@ -223,12 +227,59 @@ outstr: sta sptr
         stx sptr+1
 @loop:  lda (sptr)
         beq @done
-        jsr SERIAL_OUT
+        jsr cout
         inc sptr
         bne @loop
         inc sptr+1
         bra @loop
 @done:  rts
+
+; cout: Zeichen A senden; ohne Farbe (mono) fallen Steuersequenzen weg. A, X, Y bleiben.
+cout:   jsr visible
+        bcc cout_r
+        jmp SERIAL_OUT
+cout_r: rts
+
+; visible: C = 1, wenn das Zeichen A gesendet wird; C = 0, wenn es zu einer Steuersequenz
+; gehört, die ohne Farbe entfällt. Alle Sequenzen haben die Form ESC [ Ziffern/; Buchstabe.
+; A, X, Y bleiben.
+visible:
+        bit mono
+        bpl @yes                ; mit Farbe geht alles hinaus
+        cmp #$1B
+        beq @esc
+        bit escf
+        bpl @yes
+        cmp #'['
+        beq @no
+        cmp #'A'
+        bcc @no                 ; Ziffer oder ';'
+        stz escf                ; Schlussbuchstabe: Sequenz zu Ende
+@no:    clc
+        rts
+@esc:   sec
+        ror escf                ; Bit 7 setzen, A bleibt
+        clc
+        rts
+@yes:   sec
+        rts
+
+; itemlen: A = Länge des Gegenstandstexts ab (p1) bis Null oder '/', so wie er
+; am Terminal erscheint (ohne Farbe zählen die Steuersequenzen nicht mit). Y zerstört.
+itemlen:
+        stz ac_il
+        ldy #0
+@loop:  lda (p1),y
+        beq @done
+        cmp #'/'
+        beq @done
+        jsr visible
+        bcc @next
+        inc ac_il
+@next:  iny
+        bne @loop
+@done:  lda ac_il
+        rts
 
 crlf:   lda #$0D
         jsr SERIAL_OUT
@@ -257,14 +308,14 @@ print2: ldx #0
         ora #'0'
         jmp SERIAL_OUT
 
-; outitem: Gegenstandstext ab (p1) bis Null oder '/' ausgeben; Y = Länge
+; outitem: Gegenstandstext ab (p1) bis Null oder '/' ausgeben. Y zerstört.
 outitem:
         ldy #0
 @loop:  lda (p1),y
         beq @done
         cmp #'/'
         beq @done
-        jsr SERIAL_OUT
+        jsr cout
         iny
         bne @loop
 @done:  rts
@@ -1570,14 +1621,7 @@ ac66:   stz ac_len              ; INVENTORY
         inc ac_ne
         txa
         jsr itemptr
-        ldy #0                  ; Länge des Textes bis Null oder '/'
-@len:   lda (p1),y
-        beq @lend
-        cmp #'/'
-        beq @lend
-        iny
-        bne @len
-@lend:  tya
+        jsr itemlen             ; Länge des Textes bis Null oder '/'
         clc
         adc ac_len
         adc #3
@@ -1585,12 +1629,12 @@ ac66:   stz ac_len              ; INVENTORY
         bcc @fits
         stz ac_len
         jsr crlf
-@fits:  jsr outitem             ; Y = Länge
+@fits:  jsr outitem
         lda #'.'
         jsr SERIAL_OUT
         lda #' '
         jsr SERIAL_OUT
-        tya                     ; linelen += Länge + 2
+        lda ac_il               ; linelen += Länge + 2
         clc
         adc ac_len
         adc #2

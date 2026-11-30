@@ -1,5 +1,5 @@
 ;****************************************************************************
-; Adventureland+ im ROM (make ADV=ansi|mono|ansi_de|mono_de rom)
+; Adventureland+ im ROM (make ADV=en|de rom)
 ;
 ; Liegt im sonst leeren Bereich $8000-$BFFF. Start im Monitor mit P oder 8000G,
 ; aus MS-BASIC mit SYS 32768, aus EhBASIC mit CALL 32768.
@@ -133,17 +133,9 @@ AdvPcmd1       jmp   Power_cmd
 
 AdvData
 .ifdef ADV_DE
-  .ifdef ADV_MONO
-               .incbin "adv-mono_de.lz"
-  .else
-               .incbin "adv-ansi_de.lz"
-  .endif
+               .incbin "adv-de.lz"
 .else
-  .ifdef ADV_MONO
-               .incbin "adv-mono.lz"
-  .else
-               .incbin "adv-ansi.lz"
-  .endif
+               .incbin "adv-en.lz"
 .endif
 AdvEnd
                .assert AdvStart = $8000, error, "AdvStart muss auf $8000 liegen (8000G / SYS 32768)"
