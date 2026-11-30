@@ -425,7 +425,7 @@ Im Ordner [basic/](basic/) findest Du LED-Lauflichter als Beispiele (Dezimalzahl
 
 > Befehlsreferenz: [Commodore BASIC V2 im C64-Wiki](https://www.c64-wiki.de/wiki/BASIC) – ausführliche Beschreibung im [Handbuch](downloads/Manual_50th_DE_2.7.pdf?raw=true).
 
-**ROM-Version erkennen:** `V` zeigt Monitorversion, BASIC und Build-Datum (`MS BASIC V2 built 2026-10-10` bzw. `2026-11-29` bei den Adventure-ROMs). Eindeutig ist die MD5-Prüfsumme, siehe [downloads/ROM_MD5.txt](downloads/ROM_MD5.txt).
+**ROM-Version erkennen:** `V` zeigt Monitorversion, BASIC und Build-Datum (`MS BASIC V2 built 2026-10-10` bzw. `2026-11-30` bei den Adventure-ROMs). Eindeutig ist die MD5-Prüfsumme, siehe [downloads/ROM_MD5.txt](downloads/ROM_MD5.txt).
 
 **EhBASIC:** Die Vorgängerfirmware mit EhBASIC 2.22 von Lee Davison ([BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom?raw=true), [EhBASIC-Handbuch](downloads/EhBASIC-manual.pdf?raw=true)) bleibt verfügbar; dort führt `SYS` zurück in den Monitor.
 
@@ -486,14 +486,14 @@ Es gibt das Spiel englisch oder deutsch, mit ANSI‑Farben oder ohne Steuerzeich
 
 | Datei | BASIC | Adventure | Terminal | MD5 |
 |:--|:--|:--|:--|:--|
-| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom?raw=true) | Microsoft BASIC V2 | englisch | ANSI-Farben | `20e37c71c32d5c7af0861ccb90937bf2` |
-| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom?raw=true) | Microsoft BASIC V2 | englisch | mono | `7bc2e2c57c38bd95c8892835ace3ec85` |
-| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom?raw=true) | Microsoft BASIC V2 | deutsch | ANSI-Farben | `6c824af9af044b13403ad163dc4eea04` |
-| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom?raw=true) | Microsoft BASIC V2 | deutsch | mono | `b0d43259b952d852b061cc63734ec928` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom?raw=true) | EhBASIC 2.22 | englisch | ANSI-Farben | `10cbd8135d8d4a1a47bdd0768190b991` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom?raw=true) | EhBASIC 2.22 | englisch | mono | `8d18b0be6b20925bf4b9abe6482144cf` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom?raw=true) | EhBASIC 2.22 | deutsch | ANSI-Farben | `2c5c259cfc3cc0cb56337e68741845d4` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom?raw=true) | EhBASIC 2.22 | deutsch | mono | `b72308a8ae385aed6b1de2a10b8b7d97` |
+| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom?raw=true) | Microsoft BASIC V2 | englisch | ANSI-Farben | `1dffb23a081a32d9a18c0288a508c88c` |
+| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom?raw=true) | Microsoft BASIC V2 | englisch | mono | `aa7b36e11a1b6fc25df7b1fcb25f0bc0` |
+| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom?raw=true) | Microsoft BASIC V2 | deutsch | ANSI-Farben | `d5a814d24041419077b6985fd1b687b8` |
+| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom?raw=true) | Microsoft BASIC V2 | deutsch | mono | `9fa4be639c6695c1815166e9868a70d7` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom?raw=true) | EhBASIC 2.22 | englisch | ANSI-Farben | `3aac73aa501bb93730a26f2049e4164c` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom?raw=true) | EhBASIC 2.22 | englisch | mono | `4839f290638f86599527aa68a408d0f6` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom?raw=true) | EhBASIC 2.22 | deutsch | ANSI-Farben | `4a870a2989108ccc788b3af1a24980ae` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom?raw=true) | EhBASIC 2.22 | deutsch | mono | `049789dc384643ab17ce676b3a197644` |
 
 Die Firmware ohne Spiel ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true)) bleibt weiter verfügbar. Bis auf das Spiel, den Monitorbefehl P und dessen Zeile im Hilfetext sind die Adventure‑ROMs mit dem jeweiligen ROM ohne Spiel identisch; alle Einsprungadressen (Serial_Output, LED‑Treiber, BASIC) bleiben gleich.
 
@@ -502,10 +502,10 @@ Die Firmware ohne Spiel ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50
 
 Das Spiel gibt es auch als RAM‑Programm (Ordner [downloads/adventure](downloads/adventure/)): im Monitor `0400U<Return>` eingeben, die Datei per XMODEM/CRC senden und mit `0400G<Return>` starten.
 
-* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin?raw=true) – englisch, ANSI‑Farben (19864 Bytes)
-* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin?raw=true) – englisch, ohne Steuerzeichen (18420 Bytes)
-* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin?raw=true) – deutsch, ANSI‑Farben (23498 Bytes)
-* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin?raw=true) – deutsch, ohne Steuerzeichen (22042 Bytes)
+* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin?raw=true) – englisch, ANSI‑Farben (19870 Bytes)
+* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin?raw=true) – englisch, ohne Steuerzeichen (18426 Bytes)
+* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin?raw=true) – deutsch, ANSI‑Farben (23504 Bytes)
+* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin?raw=true) – deutsch, ohne Steuerzeichen (22048 Bytes)
 
 ### Technik
 

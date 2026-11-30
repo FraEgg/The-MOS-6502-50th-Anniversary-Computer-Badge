@@ -62,6 +62,10 @@ CKSEED     = $4B                ; Startwert beider Prüfbytes (wie im Original)
 LEDROW     = LDBUFF+7           ; bei LPTR = 0 zeigt der ROM-Treiber dieses Byte auf den LEDs
 EV_TICKS   = 6                  ; Dauer eines eingeblendeten Worts in Blinktakten (je ~0,3 s)
 BLINKBIT   = $20                ; Bit im Wartezähler (high), das die weißen LEDs umschaltet
+; Bildrate der Anzeige: LED_SCAN schaltet nach LSCN Aufrufen zur nächsten Stelle. Die Warteschleife
+; des Monitors braucht 29 Takte je Aufruf (LSCN = $70 -> 77 Bilder/s), getkey braucht 58 Takte.
+; Mit dem ROM-Wert wären es nur 38 Bilder/s – das flackert sichtbar. 112 * 29 / 58 = 56.
+GAME_LSCN  = 56
 
 ; ---------------------------------------------------------------------
         .zeropage
@@ -69,6 +73,9 @@ sptr:   .res 2                  ; Zeiger für outstr
 cptr:   .res 2                  ; Zeiger auf die aktuelle Zeile C[cmd] (16 Byte)
 p1:     .res 2                  ; allgemeiner Zeiger (Texte, Wortliste)
 avy:    .res 1                  ; Lesezeiger für get_action_variable (Offset in C[cmd])
+rand_x: .res 1                  ; Zufallsgenerator; in der Zero Page, weil getkey ihn in der
+bl_lo:  .res 1                  ; Warteschleife hochzählt (jeder Takt dort kostet Bildrate)
+bl_hi:  .res 1                  ; Wartezähler in getkey (high)
 
 ; ---------------------------------------------------------------------
         .bss
@@ -84,7 +91,6 @@ flags:  .res 2                  ; state_flags, Bit 0-15 (low, high)
 nv:     .res 2                  ; Verb- und Nomen-Nummer (Array_NV)
 loadflag: .res 1
 endflag: .res 1
-rand_x: .res 1
 rand_a: .res 1
 rand_b: .res 1
 rand_c: .res 1
@@ -118,13 +124,12 @@ ck_xor: .res 1
 savedflag: .res 1               ; Spielstand gesichert/geladen und seither kein Zug
 ledstat: .res 1                 ; Zustands-LEDs (ohne die beiden weißen)
 evcount: .res 1                 ; > 0: eingeblendetes Wort bleibt noch so viele Blinktakte
-bl_lo:  .res 1                  ; Wartezähler in getkey
-bl_hi:  .res 1
 ds_n:   .res 1                  ; Anzeige: Zwischenwert
 sv_lbuff: .res 32               ; gesicherte Anzeige des Nutzers
 sv_ldbuff: .res 32
 sv_lptr: .res 1
 sv_lscl: .res 1
+sv_lscn: .res 1
 fw_x:   .res 1                  ; findword: Anfang des Eingabeworts (nur deutsche Fassung)
 
 ; ---------------------------------------------------------------------
@@ -290,6 +295,11 @@ dispinit:
         sta sv_lptr
         lda LSCL
         sta sv_lscl
+        lda LSCN
+        sta sv_lscn
+        lda #GAME_LSCN          ; schnellere Schrittfolge, siehe GAME_LSCN
+        sta LSCN
+        sta LSCNC
         stz LPTR
         stz LSCL                ; 0 = nicht scrollen
         stz LSCLC
@@ -313,6 +323,9 @@ dispexit:
         lda sv_lscl
         sta LSCL
         sta LSCLC
+        lda sv_lscn
+        sta LSCN
+        sta LSCNC
         rts
 
 ; putchar: ASCII-Zeichen A an Stelle Y (0..6) der Anzeige. X, Y bleiben.

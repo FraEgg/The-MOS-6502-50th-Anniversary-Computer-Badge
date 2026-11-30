@@ -17,7 +17,7 @@
   LOAD/SAVE via XMODEM, protection against uploads beyond $7FFF.
 - New: eight firmware variants with the text adventure **Adventureland+** in ROM, started with the
   monitor command `P` – with Microsoft BASIC V2 or EhBASIC, in English or German, with ANSI colours
-  or without control codes. Build date 2026-11-29, checksums in `downloads/ROM_MD5.txt`.
+  or without control codes. Build date 2026-11-30, checksums in `downloads/ROM_MD5.txt`.
   These adventure ROMs have been tested in the emulator.
 - During the game the badge shows its state: the 7-segment display shows the treasures stored and the
   remaining lamp oil (`t03L125`) and briefly `dEAd`, `dArK`, `SAVEd` or `13 donE`; the LEDs show lamp lit
@@ -26,6 +26,12 @@
 - Adventureland+ is also available as a RAM program (`downloads/adventure/`, load with `0400U`,
   start with `0400G`); the complete source code is in `adventure/`.
 - The firmware runs on all PCB versions.
+
+### Firmware update 2026-11-30
+- Adventureland+: the 7-segment display and the LEDs no longer flicker while the game waits for input.
+  The game now sets a faster multiplex rate for its longer key-wait loop (about 77 instead of 37
+  frames per second) and restores the previous setting on exit. All eight adventure ROMs and the four
+  RAM programs were rebuilt; the checksums in `downloads/ROM_MD5.txt` are new.
 
 ### Documentation
 - README (English/German) and manuals `Manual_50th_EN_2.7.pdf` / `Manual_50th_DE_2.7.pdf` updated.
