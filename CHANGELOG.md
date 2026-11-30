@@ -37,7 +37,7 @@
 - README (English/German) and manuals `Manual_50th_EN_2.7.pdf` / `Manual_50th_DE_2.7.pdf` updated.
 - BASIC examples converted to decimal numbers for Microsoft BASIC V2; the EhBASIC versions are in
   `basic/ehbasic/`.
-- Browser emulator: https://autodiscover.emden.net/50th.html
+- Browser emulator: https://fraegg.github.io/The-MOS-6502-50th-Anniversary-Computer-Badge/emulator/
 
 ## 2.6 (2025-12-28)
 - Final version 2.6 of PCB, BOM and manuals; firmware `BadgeOS_32k_50th.rom` with EhBASIC.

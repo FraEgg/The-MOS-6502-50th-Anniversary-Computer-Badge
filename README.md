@@ -8,7 +8,7 @@ By Frank Eggen
 
 [<img src="images/Youtube.jpg" title="Watch Video on YouTube" alt="Watch Video on YouTube" style="zoom:50%;">](https://www.youtube.com/shorts/PbgMO4NnUvw)
 
-👉 **Emulator in the browser:** [autodiscover.emden.net/50th.html](https://autodiscover.emden.net/50th.html) – try the badge yourself in an emulation, also with your own ROMs.
+👉 **Emulator in the browser:** [fraegg.github.io/…/emulator](https://fraegg.github.io/The-MOS-6502-50th-Anniversary-Computer-Badge/emulator/) – try the badge yourself in an emulation, also with your own ROMs.
 
 ---
 
@@ -559,7 +559,7 @@ Important routines: `Serial_Output` `$EAE8`, `Serial_Input` `$EB35`, `Scan_Input
 1. **Firmware with Microsoft BASIC V2:** [BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true) (BIN 32KB for 27C256, supports 7 LEDs)
 2. **Firmware with Adventureland+:** eight variants (English/German, colour/mono, Microsoft BASIC V2 or EhBASIC) – see the table in the section [Adventureland+](#adventureland-text-adventure-in-rom); checksums in [ROM_MD5.txt](downloads/ROM_MD5.txt)
 3. **Adventureland+ as a RAM program:** [downloads/adventure/](downloads/adventure/) – source code: [adventure/](adventure/)
-4. **Emulator in the browser:** [autodiscover.emden.net/50th.html](https://autodiscover.emden.net/50th.html) – test the badge yourself in an emulation, also with your own ROMs
+4. **Emulator in the browser:** [fraegg.github.io/…/emulator](https://fraegg.github.io/The-MOS-6502-50th-Anniversary-Computer-Badge/emulator/) – test the badge yourself in an emulation, also with your own ROMs
 5. **Manual (German):** [Manual_50th_DE_2.7.pdf](downloads/Manual_50th_DE_2.7.pdf?raw=true)
 6. **Manual (English):** [Manual_50th_EN_2.7.pdf](downloads/Manual_50th_EN_2.7.pdf?raw=true)
 7. **Previous firmware with EhBASIC:** [BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom?raw=true), sources [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip?raw=true)
