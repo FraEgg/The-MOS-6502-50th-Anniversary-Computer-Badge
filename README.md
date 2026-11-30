@@ -117,7 +117,7 @@ The **MOS 6502 50th Anniversary Computer Badge** is a **minimalist remake** of a
 
 ### Bill of Materials (BOM)
 
-The list uses recommended components that I have tested. Of course, components from other manufacturers can also be used. I have included alternative components in the current BOM list, which can be obtained cheaply from Chinese suppliers like AliExpress > [here XLS](bom/BOM_65C02_Computer.kicad_pcb_v2.7.xls) <.
+The list uses recommended components that I have tested. Of course, components from other manufacturers can also be used. I have included alternative components in the current BOM list, which can be obtained cheaply from Chinese suppliers like AliExpress > [here XLS](bom/BOM_65C02_Computer.kicad_pcb_v2.7.xls?raw=true) <.
 
 _Created on 2026-05-07 (PCB V2.7)_  
 The column “Source” links to a search for the manufacturer part number at Mouser and DigiKey; manufacturers and part numbers are listed in the BOM file.
@@ -261,7 +261,7 @@ The board has four mounting holes for feet or a case. A lanyard can be attached 
 
 ### Technical Details: Schematics & Architecture
 
-Schematic of **The MOS 6502 – 50th Anniversary Computer Badge** > [PDF here](downloads/Schematic_v2.7.pdf) <
+Schematic of **The MOS 6502 – 50th Anniversary Computer Badge** > [PDF here](downloads/Schematic_v2.7.pdf?raw=true) <
 
 <img title="Schematic PCB" src="images/Schematic_PCB_v2.7.png" alt="Schematic PCB" style="zoom:25%;" data-align="left"><img title="Schematic Display" src="images/Schematic_Display_v2.7.png" alt="Schematic Display" style="zoom:25%;" data-align="left">
 
@@ -423,11 +423,11 @@ BASIC asks neither for the memory size nor for the terminal width; BASIC memory 
 
 The folder [basic/](basic/) contains LED running lights as examples (decimal numbers, matching Microsoft BASIC V2). The earlier EhBASIC versions are in [basic/ehbasic/](basic/ehbasic/).
 
-> Command reference: [Commodore BASIC V2 in the C64-Wiki](https://www.c64-wiki.com/wiki/BASIC) – detailed description in the [manual](downloads/Manual_50th_EN_2.7.pdf).
+> Command reference: [Commodore BASIC V2 in the C64-Wiki](https://www.c64-wiki.com/wiki/BASIC) – detailed description in the [manual](downloads/Manual_50th_EN_2.7.pdf?raw=true).
 
 **Identifying the ROM version:** `V` shows monitor version, BASIC and build date (`MS BASIC V2 built 2026-10-10`, or `2026-11-29` for the adventure ROMs). The MD5 checksum is unambiguous, see [downloads/ROM_MD5.txt](downloads/ROM_MD5.txt).
 
-**EhBASIC:** The previous firmware with EhBASIC 2.22 by Lee Davison ([BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom), [EhBASIC manual](downloads/EhBASIC-manual.pdf)) remains available; there `SYS` returns to the monitor.
+**EhBASIC:** The previous firmware with EhBASIC 2.22 by Lee Davison ([BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom?raw=true), [EhBASIC manual](downloads/EhBASIC-manual.pdf?raw=true)) remains available; there `SYS` returns to the monitor.
 
 ---
 
@@ -486,26 +486,26 @@ The game is available in English or German, with ANSI colours or without control
 
 | File | BASIC | Adventure | Terminal | MD5 |
 |:--|:--|:--|:--|:--|
-| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom) | Microsoft BASIC V2 | English | ANSI colours | `20e37c71c32d5c7af0861ccb90937bf2` |
-| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom) | Microsoft BASIC V2 | English | mono | `7bc2e2c57c38bd95c8892835ace3ec85` |
-| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom) | Microsoft BASIC V2 | German | ANSI colours | `6c824af9af044b13403ad163dc4eea04` |
-| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom) | Microsoft BASIC V2 | German | mono | `b0d43259b952d852b061cc63734ec928` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom) | EhBASIC 2.22 | English | ANSI colours | `10cbd8135d8d4a1a47bdd0768190b991` |
-| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom) | EhBASIC 2.22 | English | mono | `8d18b0be6b20925bf4b9abe6482144cf` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom) | EhBASIC 2.22 | German | ANSI colours | `2c5c259cfc3cc0cb56337e68741845d4` |
-| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom) | EhBASIC 2.22 | German | mono | `b72308a8ae385aed6b1de2a10b8b7d97` |
+| [BadgeOS_32k_50th_msbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en.rom?raw=true) | Microsoft BASIC V2 | English | ANSI colours | `20e37c71c32d5c7af0861ccb90937bf2` |
+| [BadgeOS_32k_50th_msbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_en_mono.rom?raw=true) | Microsoft BASIC V2 | English | mono | `7bc2e2c57c38bd95c8892835ace3ec85` |
+| [BadgeOS_32k_50th_msbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de.rom?raw=true) | Microsoft BASIC V2 | German | ANSI colours | `6c824af9af044b13403ad163dc4eea04` |
+| [BadgeOS_32k_50th_msbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_msbasic_adventure_de_mono.rom?raw=true) | Microsoft BASIC V2 | German | mono | `b0d43259b952d852b061cc63734ec928` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en.rom?raw=true) | EhBASIC 2.22 | English | ANSI colours | `10cbd8135d8d4a1a47bdd0768190b991` |
+| [BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_en_mono.rom?raw=true) | EhBASIC 2.22 | English | mono | `8d18b0be6b20925bf4b9abe6482144cf` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de.rom?raw=true) | EhBASIC 2.22 | German | ANSI colours | `2c5c259cfc3cc0cb56337e68741845d4` |
+| [BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom](downloads/BadgeOS_32k_50th_ehbasic_adventure_de_mono.rom?raw=true) | EhBASIC 2.22 | German | mono | `b72308a8ae385aed6b1de2a10b8b7d97` |
 
-The firmware without the game ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom)) remains available. Apart from the game, the monitor command P and its line in the help text, the adventure ROMs are identical to the respective ROM without the game; all entry addresses (Serial_Output, LED driver, BASIC) stay the same.
+The firmware without the game ([BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true)) remains available. Apart from the game, the monitor command P and its line in the help text, the adventure ROMs are identical to the respective ROM without the game; all entry addresses (Serial_Output, LED driver, BASIC) stay the same.
 
 
 ### Without a new EPROM: load it as a program
 
 The game is also available as a RAM program (folder [downloads/adventure](downloads/adventure/)): enter `0400U<Return>` in the monitor, send the file via XMODEM/CRC and start it with `0400G<Return>`.
 
-* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin) – English, ANSI colours (19864 bytes)
-* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin) – English, no control codes (18420 bytes)
-* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin) – German, ANSI colours (23498 bytes)
-* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin) – German, no control codes (22042 bytes)
+* [6502-adventureland-plus.bin](downloads/adventure/6502-adventureland-plus.bin?raw=true) – English, ANSI colours (19864 bytes)
+* [6502-adventureland-plus-mono.bin](downloads/adventure/6502-adventureland-plus-mono.bin?raw=true) – English, no control codes (18420 bytes)
+* [6502-adventureland-plus_de.bin](downloads/adventure/6502-adventureland-plus_de.bin?raw=true) – German, ANSI colours (23498 bytes)
+* [6502-adventureland-plus_de-mono.bin](downloads/adventure/6502-adventureland-plus_de-mono.bin?raw=true) – German, no control codes (22042 bytes)
 
 ### Technical notes
 
@@ -549,22 +549,22 @@ Important routines: `Serial_Output` `$EAE8`, `Serial_Input` `$EB35`, `Scan_Input
 #### Source Code
 
 * **Adventureland+:** complete source code in the folder [adventure/](adventure/) (ca65, `make`).
-* **BadgeOS (monitor, drivers, XMODEM):** [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip) (Kowalski simulator `6502.exe`, state of the previous firmware with EhBASIC).
+* **BadgeOS (monitor, drivers, XMODEM):** [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip?raw=true) (Kowalski simulator `6502.exe`, state of the previous firmware with EhBASIC).
 * **Microsoft BASIC V2:** [github.com/mist64/msbasic](https://github.com/mist64/msbasic).
 
 ---
 
 ## Downloads/Firmware/Manuals
 
-1. **Firmware with Microsoft BASIC V2:** [BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom) (BIN 32KB for 27C256, supports 7 LEDs)
+1. **Firmware with Microsoft BASIC V2:** [BadgeOS_32k_50th_msbasic.rom](downloads/BadgeOS_32k_50th_msbasic.rom?raw=true) (BIN 32KB for 27C256, supports 7 LEDs)
 2. **Firmware with Adventureland+:** eight variants (English/German, colour/mono, Microsoft BASIC V2 or EhBASIC) – see the table in the section [Adventureland+](#adventureland-text-adventure-in-rom); checksums in [ROM_MD5.txt](downloads/ROM_MD5.txt)
 3. **Adventureland+ as a RAM program:** [downloads/adventure/](downloads/adventure/) – source code: [adventure/](adventure/)
 4. **Emulator in the browser:** [autodiscover.emden.net/50th.html](https://autodiscover.emden.net/50th.html) – test the badge yourself in an emulation, also with your own ROMs
-5. **Manual (German):** [Manual_50th_DE_2.7.pdf](downloads/Manual_50th_DE_2.7.pdf)
-6. **Manual (English):** [Manual_50th_EN_2.7.pdf](downloads/Manual_50th_EN_2.7.pdf)
-7. **Previous firmware with EhBASIC:** [BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom), sources [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip)
-8. **Original Firmware:** [BadgeOS.zip](downloads/BadgeOS.zip) (only 5 LEDs)
-9. **Schematic:** [Schematic_v2.7.pdf](downloads/Schematic_v2.7.pdf)
+5. **Manual (German):** [Manual_50th_DE_2.7.pdf](downloads/Manual_50th_DE_2.7.pdf?raw=true)
+6. **Manual (English):** [Manual_50th_EN_2.7.pdf](downloads/Manual_50th_EN_2.7.pdf?raw=true)
+7. **Previous firmware with EhBASIC:** [BadgeOS_32k_50th.rom](downloads/BadgeOS_32k_50th.rom?raw=true), sources [BadgeOS_50th.zip](downloads/BadgeOS_50th.zip?raw=true)
+8. **Original Firmware:** [BadgeOS.zip](downloads/BadgeOS.zip?raw=true) (only 5 LEDs)
+9. **Schematic:** [Schematic_v2.7.pdf](downloads/Schematic_v2.7.pdf?raw=true)
 10. **Gerber Files:** [PCB Layout](gerber/) (V2.7: 4 layers)
 11. **BOM (Excel):** [Parts List](bom/) – interactive: [ibom.html](bom/ibom.html)
 12. **BASIC examples:** [basic/](basic/)
@@ -607,7 +607,7 @@ A: This is normal. The module is powered by the battery to keep the IRQ pin High
 
 ## Licenses
 
-The firmware contains software under the following licenses; the full texts are in the [manual](downloads/Manual_50th_EN_2.7.pdf).
+The firmware contains software under the following licenses; the full texts are in the [manual](downloads/Manual_50th_EN_2.7.pdf?raw=true).
 
 * **Microsoft BASIC V2 – msbasic:** 2-clause BSD license, Copyright (c) Michael Steil and contributors ([github.com/mist64/msbasic](https://github.com/mist64/msbasic)).
 * **Microsoft BASIC for 6502 – original source:** MIT license, Copyright (c) Microsoft Corporation ([github.com/microsoft/BASIC-M6502](https://github.com/microsoft/BASIC-M6502)).
